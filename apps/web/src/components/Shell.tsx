@@ -65,6 +65,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <footer className="foot">
         <div>
           <Logo height={28} />
+          <p>Designed and developed by <a href="https://github.com/ms-vishwanath">Vishwanath</a>, open-source contributor.</p>
           <p>v{version} · MIT licensed code. © Fruit Labs.</p>
         </div>
         <nav aria-label="Footer">

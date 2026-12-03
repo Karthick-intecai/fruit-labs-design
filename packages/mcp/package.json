@@ -4,13 +4,38 @@
   "description": "MCP server for Fruit Design: search components, read props, examples and tokens.",
   "license": "MIT",
   "author": "Fruit Labs",
+  "contributors": [
+    {
+      "name": "Vishwanath",
+      "url": "https://github.com/ms-vishwanath"
+    }
+  ],
   "homepage": "https://design.fruitlabs.online/docs/mcp/",
-  "repository": { "type": "git", "url": "git+https://github.com/fruit-labs-org/fruit-labs-design.git", "directory": "packages/mcp" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fruit-labs-org/fruit-labs-design.git",
+    "directory": "packages/mcp"
+  },
   "type": "module",
-  "bin": { "design-mcp": "bin/fruit-design-mcp.js" },
-  "files": ["bin", "src", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
-  "publishConfig": { "access": "public" },
-  "scripts": { "test": "node --test" },
-  "devDependencies": { "@modelcontextprotocol/sdk": "^1" }
+  "bin": {
+    "design-mcp": "bin/fruit-design-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1"
+  }
 }

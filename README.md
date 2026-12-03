@@ -64,4 +64,6 @@ pnpm preview       # the built site with /mcp, through wrangler
 
 [Semantic versioning](CHANGELOG.md). Before 1.0, a minor version may contain breaking changes.
 
+Designed and developed by [Vishwanath](https://github.com/ms-vishwanath), open-source contributor.
+
 [Contributing](CONTRIBUTING.md) · Code: MIT © Fruit Labs. The Fruit names and logo files are not MIT; see [TRADEMARK.md](TRADEMARK.md).

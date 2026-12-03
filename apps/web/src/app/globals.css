@@ -28,6 +28,7 @@ main { min-width: 0; width: 100%; padding: 32px 0 40px clamp(16px, 3vw, 40px); }
 .foot p { margin: 6px 0 0; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .foot a { color: var(--label-2); }
+.foot p a { text-decoration: underline; }
 
 /* Dropdowns, calendars and menus must be able to leave the preview box. The transform keeps
    modal demos inside it; z-index lifts the box being used above its neighbours. */

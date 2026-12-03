@@ -3,6 +3,7 @@
   "name": "fruit-labs-design",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "design.fruitlabs.online", "custom_domain": true }],
   "assets": {
     "directory": "apps/web/out",
     "binding": "ASSETS",

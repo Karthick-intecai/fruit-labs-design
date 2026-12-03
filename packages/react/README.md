@@ -20,3 +20,5 @@ import '@fruit-labs/design/styles.css';
 - Without a bundler: `@fruit-labs/design/umd` (React from `window.React`).
 
 [Source and changelog](https://github.com/fruit-labs-org/fruit-labs-design). Code is MIT © Fruit Labs; the Fruit names and logo are not covered.
+
+Designed and developed by [Vishwanath](https://github.com/ms-vishwanath), open-source contributor.

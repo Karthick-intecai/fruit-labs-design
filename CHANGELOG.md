@@ -2,7 +2,7 @@
 
 Versions follow semantic versioning. Before 1.0, a minor version (0.x) may contain breaking changes and a patch version only fixes and additions.
 
-## 0.4.0 (not yet published)
+## 0.4.0 (2026-12-03)
 
 - Source is now TypeScript; types are generated from it. The shadcn registry ships `.ts` files.
 - `LocaleProvider` for translations, locale formats and right-to-left layout.

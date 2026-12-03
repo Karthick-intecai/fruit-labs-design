@@ -4,6 +4,12 @@
   "description": "Fruit Design \u2014 calm, glassy, rounded React components and CSS, light and dark.",
   "license": "MIT",
   "author": "Fruit Labs",
+  "contributors": [
+    {
+      "name": "Vishwanath",
+      "url": "https://github.com/ms-vishwanath"
+    }
+  ],
   "homepage": "https://design.fruitlabs.online",
   "repository": {
     "type": "git",
