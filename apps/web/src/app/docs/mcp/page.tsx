@@ -20,7 +20,7 @@ export default function Mcp() {
       <h2>Local (runs on your machine)</h2>
       <Code>{`{
   "mcpServers": {
-    "fruit-design": { "command": "npx", "args": ["-y", "@fruit-labs/design-mcp"] }
+    "fruit-design": { "command": "npx", "args": ["-y", "@fruit-labs/design-mcp@latest"] }
   }
 }`}</Code>
       <h2>Tools</h2>
@@ -36,6 +36,12 @@ export default function Mcp() {
           </tbody>
         </table>
       </div>
+      <h2>Updates</h2>
+      <ul>
+        <li>Component docs are read from this site, so new releases appear without any change on your side.</li>
+        <li>The remote server updates when the site is deployed. The local one uses <code>@latest</code> and updates when your agent restarts it.</li>
+        <li><code>get_changelog</code> tells your agent whether your installed library is behind. It asks before updating.</li>
+      </ul>
     </>
   );
 }

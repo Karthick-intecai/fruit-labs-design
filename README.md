@@ -28,7 +28,7 @@ Needs React 18 or newer.
 | --- | --- |
 | npm | `@fruit-labs/design` |
 | shadcn CLI (copies TypeScript source) | `npx shadcn@latest add https://design.fruitlabs.online/r/button.json` |
-| AI coding agents | MCP at `https://design.fruitlabs.online/mcp`, or `npx -y @fruit-labs/design-mcp` |
+| AI coding agents | MCP at `https://design.fruitlabs.online/mcp`, or `npx -y @fruit-labs/design-mcp@latest` |
 | Other web stacks | The CSS classes and tokens |
 | Flutter, Expo, React Native | Token files only, at `/docs/mobile/` |
 
