@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Code } from '@/components/Code';
 import { Demo } from '@/components/Demo';
 
-export const metadata: Metadata = { title: 'Forms' };
+export const metadata: Metadata = { title: 'Forms', description: "Build accessible React forms with validation, errors and hints using Fruit Design." };
 
 export default function Forms() {
   return (

@@ -16,7 +16,7 @@ const find = async ({ params }: Params) => {
 
 export async function generateMetadata(props: Params): Promise<Metadata> {
   const t = await find(props);
-  return { title: `${t.title} template`, description: t.description };
+  return { title: `React ${t.title.toLowerCase()} template`, description: t.description };
 }
 
 export default async function TemplatePage(props: Params) {

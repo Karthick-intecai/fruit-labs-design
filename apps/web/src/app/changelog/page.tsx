@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { REPO } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Changelog' };
+export const metadata: Metadata = { title: 'Changelog', description: "Fruit Design releases and what changed in each version." };
 
 const inline = (s: string) => s.split(/(`[^`]+`)/).map((p, i) => (p.startsWith('`') ? <code key={i}>{p.slice(1, -1)}</code> : p));
 

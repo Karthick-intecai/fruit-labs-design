@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Code } from '@/components/Code';
 import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'MCP server' };
+export const metadata: Metadata = { title: 'MCP server', description: "The Fruit Design MCP server gives coding agents live component docs, props, examples and design tokens." };
 
 export default function Mcp() {
   return (

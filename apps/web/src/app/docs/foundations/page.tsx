@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import tokens from '../../../../../../packages/tokens/tokens.json';
 
-export const metadata: Metadata = { title: 'Foundations' };
+export const metadata: Metadata = { title: 'Foundations', description: "Fruit Design foundations: colour tokens, typography, spacing, radius and elevation in light and dark." };
 
 type Color = { name: string; value: { light: string; dark: string } | string; usage?: string };
 

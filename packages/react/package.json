@@ -64,5 +64,19 @@
   },
   "bin": {
     "fruit-design": "bin/fruit-design.mjs"
-  }
+  },
+  "keywords": [
+    "react",
+    "design-system",
+    "ui-components",
+    "component-library",
+    "ui-kit",
+    "dark-mode",
+    "accessibility",
+    "ai",
+    "agent-ui",
+    "shadcn",
+    "rtl",
+    "fruit-design"
+  ]
 }

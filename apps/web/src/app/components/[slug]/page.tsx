@@ -18,7 +18,7 @@ const find = async ({ params }: Params) => {
 
 export async function generateMetadata(props: Params): Promise<Metadata> {
   const c = await find(props);
-  return { title: c.name, description: c.description };
+  return { title: `React ${c.name} component`, description: `${c.description} Free, open-source Fruit Design component with live example, code and props.` };
 }
 
 // Guidelines are a flat bullet list with `code` and **bold**.

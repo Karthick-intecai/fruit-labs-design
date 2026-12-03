@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Code } from '@/components/Code';
 
-export const metadata: Metadata = { title: 'Flutter, Expo & React Native' };
+export const metadata: Metadata = { title: 'Flutter, Expo & React Native', description: "Download Fruit Design tokens for Flutter, Expo and React Native." };
 
 export default function Mobile() {
   return (

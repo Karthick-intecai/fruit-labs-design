@@ -10,8 +10,9 @@ const font = DM_Sans({ subsets: ['latin'], variable: '--font-dm' });
 const description = 'Calm, glassy, rounded React components and CSS for web apps, in light and dark. Open source by Fruit Labs.';
 
 export const metadata: Metadata = {
+  alternates: { canonical: './' },
   metadataBase: new URL(SITE),
-  title: { default: 'Fruit Design', template: '%s · Fruit Design' },
+  title: { default: 'Fruit Design: open-source React component library', template: '%s · Fruit Design' },
   description,
   openGraph: { siteName: 'Fruit Design', description, type: 'website', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Fruit Design' }] },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { components, groups } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Components' };
+export const metadata: Metadata = { title: 'Components', description: "Browse every Fruit Design React component: forms, charts, overlays, navigation, chat and AI agent UI." };
 
 export default function Components() {
   return (

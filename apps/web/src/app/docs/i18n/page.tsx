@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Code } from '@/components/Code';
 import { RtlDemo } from '@/components/RtlDemo';
 
-export const metadata: Metadata = { title: 'Languages and right-to-left' };
+export const metadata: Metadata = { title: 'Languages and right-to-left', description: "Translations, locale formats and right-to-left layout in Fruit Design React components." };
 
 export default function I18n() {
   return (

@@ -37,5 +37,13 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1"
-  }
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "design-system",
+    "react",
+    "ai-agents",
+    "fruit-design"
+  ]
 }

@@ -21,7 +21,7 @@
 - [ ] After deploy: run the AI prompt in an empty project with Claude Code and one other agent
 - [ ] Compile fruit_tokens.dart in a Flutter project (not yet compiled)
 - [ ] Manual accessibility check with a screen reader (automated checks pass)
-- [ ] SECURITY.md, code of conduct, skip-to-content link, canonical URLs
+- [ ] SECURITY.md, code of conduct, skip-to-content link
 
 ## After launch
 - [ ] Figma library (left out at the user's request)

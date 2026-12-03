@@ -17,9 +17,23 @@ const showcase = [
   ['Switch', 'AgentPlan', 'Slider', 'TokenMeter'],
 ];
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'Fruit Design',
+  description: 'Open-source React component library and design system with light and dark mode and AI agent UI.',
+  url: 'https://design.fruitlabs.online',
+  codeRepository: 'https://github.com/fruit-labs-org/fruit-labs-design',
+  programmingLanguage: 'TypeScript',
+  license: 'https://opensource.org/license/mit',
+  author: { '@type': 'Person', name: 'Vishwanath', url: 'https://github.com/ms-vishwanath' },
+  publisher: { '@type': 'Organization', name: 'Fruit Labs', url: 'https://design.fruitlabs.online' },
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="hero">
         <Link className="pill" href="/docs/mcp/">New: MCP server for your coding agent →</Link>
         <h1>

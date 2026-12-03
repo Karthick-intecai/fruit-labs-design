@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Code } from '@/components/Code';
 
-export const metadata: Metadata = { title: 'Theming' };
+export const metadata: Metadata = { title: 'Theming', description: "Theme Fruit Design with CSS variables: light and dark mode, accent colour, radius and fonts." };
 
 export default function Theming() {
   return (

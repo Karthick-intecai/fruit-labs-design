@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import templates from '@/content/templates.json';
 
-export const metadata: Metadata = { title: 'Templates' };
+export const metadata: Metadata = { title: 'Templates', description: "Free React page templates: dashboard, AI chat, sign in, settings, pricing and onboarding." };
 
 export default function Templates() {
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Code } from '@/components/Code';
 import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Installation' };
+export const metadata: Metadata = { title: 'Installation', description: "Install Fruit Design in React with npm, the init command or the shadcn CLI, or use its CSS and tokens in other web stacks." };
 
 const css = `import '@fruit-labs/design/tokens.css';
 import '@fruit-labs/design/styles.css';`;

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const metadata: Metadata = { title: 'Name and logo policy' };
+export const metadata: Metadata = { title: 'Name and logo policy', description: "How the Fruit, Fruit Design and Fruit Labs names and logos may be used." };
 
 const inline = (s: string) =>
   s.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((p, i) =>
