@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
 import { Code } from '@/components/Code';
 import { SITE } from '@/lib/site';
 
@@ -10,8 +11,7 @@ import '@fruit-labs/design/styles.css';`;
 export default function Installation() {
   return (
     <>
-      <h1>Installation</h1>
-      <p className="lead">Pick your stack. React gets the components; everything else gets the tokens and CSS classes.</p>
+      <PageHead crumb="Docs" color="grape" title="Installation" lead={<>Pick your stack. React gets the components; everything else gets the tokens and CSS classes.</>} />
 
       <h2>One command</h2>
       <p>Installs the package, imports the styles, and adds agent rules and the MCP server. Add <code>--dry-run</code> to preview.</p>

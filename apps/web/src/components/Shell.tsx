@@ -5,7 +5,8 @@ import { useEffect, useState } from 'react';
 import { CommandPalette, IconButton, Toaster, useHotkey } from '@fruit-labs/design';
 import pkg from '../../../../packages/react/package.json';
 import { Logo } from '@/components/Logo';
-import { components, docs, groups, REPO } from '@/lib/site';
+import { Toc } from '@/components/Toc';
+import { berryOf, components, docs, groups, REPO } from '@/lib/site';
 
 const { version } = pkg;
 
@@ -17,6 +18,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const home = path === '/';
   useHotkey('k', () => setSearch(true));
   useEffect(() => { setMenu(false); setSearch(false); }, [path]);
+
+  useEffect(() => {
+    const side = document.querySelector('.side');
+    const here = side?.querySelector<HTMLElement>('[aria-current]');
+    if (side && here && here.offsetTop > side.clientHeight - 80) side.scrollTop = here.offsetTop - side.clientHeight / 2;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
+    addEventListener('keydown', esc);
+    return () => removeEventListener('keydown', esc);
+  }, [path, menu]);
 
   const toggleTheme = () => {
     const root = document.documentElement;
@@ -35,32 +45,38 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={home ? 'home' : undefined}>
+      <a className="skip" href="#main">Skip to content</a>
       <header className="top">
         <span className="menu-btn">
-          <IconButton icon={menu ? 'xmark' : 'menu'} label="Menu" onClick={() => setMenu(!menu)} />
+          <IconButton icon={menu ? 'xmark' : 'menu'} label={menu ? 'Close menu' : 'Menu'} onClick={() => setMenu(!menu)} />
         </span>
         <Link className="brand" href="/"><Logo height={30} /></Link>
-        <Link className="top-link" href="/docs/installation/">Docs</Link>
-        <Link className="top-link" href="/components/">Components</Link>
-        <Link className="top-link" href="/templates/">Templates</Link>
-        <Link className="top-link" href="/themes/">Themes</Link>
+        <Link className="top-link" href="/docs/installation/" aria-current={path.startsWith('/docs/') ? 'true' : undefined}>Docs</Link>
+        <Link className="top-link" href="/components/" aria-current={path.startsWith('/components/') ? 'true' : undefined}>Components</Link>
+        <Link className="top-link" href="/templates/" aria-current={path.startsWith('/templates/') ? 'true' : undefined}>Templates</Link>
+        <Link className="top-link" href="/themes/" aria-current={path.startsWith('/themes/') ? 'true' : undefined}>Themes</Link>
         <a className="top-link" href={REPO}>GitHub</a>
         <IconButton icon="search" label="Search (⌘K)" onClick={() => setSearch(true)} />
         <IconButton icon="moon" label="Switch light or dark" onClick={toggleTheme} />
       </header>
       <div className={home ? undefined : 'layout'}>
         <nav className={`side${menu ? ' open' : ''}`} aria-label="Documentation" hidden={home && !menu}>
-          <h4>Get started</h4>
+          <p className="side-title">Guides</p>
           {docs.map((d) => link(d.href, d.title))}
+          <p className="side-title">Components</p>
           {link('/components/', 'All components')}
-          {groups.map((g) => (
-            <div key={g.group}>
-              <h4>{g.group}</h4>
-              {g.items.map((c) => link(`/components/${c.slug}/`, c.name))}
-            </div>
-          ))}
+          {groups.map((g) => {
+            const current = g.items.some((c) => path === `/components/${c.slug}/`);
+            return (
+              <details key={`${g.group}${current}`} open={current}>
+                <summary><i className={`sdot dot-${berryOf(g.group)}`} />{g.group}<span>{g.items.length}</span></summary>
+                {g.items.map((c) => link(`/components/${c.slug}/`, c.name))}
+              </details>
+            );
+          })}
         </nav>
-        <main>{children}</main>
+        <main id="main">{children}</main>
+        {!home && <Toc />}
       </div>
       <footer className="foot">
         <div>

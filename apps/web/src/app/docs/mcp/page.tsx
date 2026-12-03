@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
 import { Code } from '@/components/Code';
 import { SITE } from '@/lib/site';
 
@@ -7,8 +8,7 @@ export const metadata: Metadata = { title: 'MCP server', description: "The Fruit
 export default function Mcp() {
   return (
     <>
-      <h1>MCP server</h1>
-      <p className="lead">Your agent can search components and read their props, examples and tokens.</p>
+      <PageHead crumb="Docs" color="grape" title="MCP server" lead={<>Your agent can search components and read their props, examples and tokens.</>} />
       <h2>Remote (nothing to install)</h2>
       <Code>{`claude mcp add --transport http fruit-design ${SITE}/mcp`}</Code>
       <p>Cursor and other clients:</p>

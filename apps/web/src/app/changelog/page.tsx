@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { PageHead } from '@/components/PageHead';
 import { REPO } from '@/lib/site';
 
 export const metadata: Metadata = { title: 'Changelog', description: "Fruit Design releases and what changed in each version." };
@@ -12,7 +13,7 @@ export default function Changelog() {
   return (
     <>
       {blocks.map((b) => {
-        if (b.startsWith('# ')) return <h1 key={b}>{b.slice(2)}</h1>;
+        if (b.startsWith('# ')) return <PageHead key={b} crumb="Releases" color="tangerine" title={b.slice(2)} />;
         if (b.startsWith('## ')) return <h2 key={b}>{b.slice(3)}</h2>;
         if (b.startsWith('- ')) return <ul key={b}>{b.split(/\n(?=- )/).map((l) => <li key={l}>{inline(l.slice(2))}</li>)}</ul>;
         return <p key={b}>{inline(b)}</p>;

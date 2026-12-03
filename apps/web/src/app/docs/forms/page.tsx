@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
 import { Code } from '@/components/Code';
 import { Demo } from '@/components/Demo';
 
@@ -7,8 +8,7 @@ export const metadata: Metadata = { title: 'Forms', description: "Build accessib
 export default function Forms() {
   return (
     <>
-      <h1>Forms</h1>
-      <p className="lead">One recipe for every form: <code>useForm</code>, <code>Form</code> and <code>FormRow</code>.</p>
+      <PageHead crumb="Docs" color="grape" title="Forms" lead={<>One recipe for every form: <code>useForm</code>, <code>Form</code> and <code>FormRow</code>.</>} />
       <Demo name="Form" height={640} />
       <h2>Bindings</h2>
       <Code>{`f.field('email')             // text inputs

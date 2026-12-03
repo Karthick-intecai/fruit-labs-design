@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
 import { Code } from '@/components/Code';
 import { RtlDemo } from '@/components/RtlDemo';
 
@@ -7,8 +8,7 @@ export const metadata: Metadata = { title: 'Languages and right-to-left', descri
 export default function I18n() {
   return (
     <>
-      <h1>Languages and right-to-left</h1>
-      <p className="lead">Translate the built-in text, format dates and numbers for a locale, and mirror the layout.</p>
+      <PageHead crumb="Docs" color="grape" title="Languages and right-to-left" lead={<>Translate the built-in text, format dates and numbers for a locale, and mirror the layout.</>} />
       <RtlDemo />
       <h2>Use it</h2>
       <Code>{`import { LocaleProvider } from '@fruit-labs/design';

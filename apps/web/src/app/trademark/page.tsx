@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { PageHead } from '@/components/PageHead';
 
 export const metadata: Metadata = { title: 'Name and logo policy', description: "How the Fruit, Fruit Design and Fruit Labs names and logos may be used." };
 
@@ -15,7 +16,7 @@ export default function Trademark() {
   return (
     <>
       {blocks.map((b) => {
-        if (b.startsWith('# ')) return <h1 key={b}>{b.slice(2)}</h1>;
+        if (b.startsWith('# ')) return <PageHead key={b} crumb="Policy" color="grape" title={b.slice(2)} />;
         if (b.startsWith('- ')) return <ul key={b}>{b.split(/\n(?=- )/).map((l) => <li key={l}>{inline(l.slice(2))}</li>)}</ul>;
         return <p key={b}>{inline(b)}</p>;
       })}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
 import tokens from '../../../../../../packages/tokens/tokens.json';
 
 export const metadata: Metadata = { title: 'Foundations', description: "Fruit Design foundations: colour tokens, typography, spacing, radius and elevation in light and dark." };
@@ -9,8 +10,7 @@ export default function Foundations() {
   const colors = tokens.color.tokens as Color[];
   return (
     <>
-      <h1>Foundations</h1>
-      <p className="lead">Content first, chrome floats. Round and concentric. Quiet by default. Both themes, always.</p>
+      <PageHead crumb="Docs" color="grape" title="Foundations" lead={<>Content first, chrome floats. Round and concentric. Quiet by default. Both themes, always.</>} />
       <h2>Colour</h2>
       <p>Swatches follow the current theme.</p>
       <div className="swatches">

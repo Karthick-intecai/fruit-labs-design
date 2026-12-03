@@ -2,11 +2,14 @@ import type { Metadata } from 'next';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Code } from '@/components/Code';
+import Link from 'next/link';
 import { Demo } from '@/components/Demo';
+import { PageHead } from '@/components/PageHead';
+import { ViewTabs } from '@/components/ViewTabs';
 import { Example } from '@/generated/Example';
 import examples from '@/generated/examples.json';
 import allProps from '@/generated/props.json';
-import { components, REPO, SITE } from '@/lib/site';
+import { berryOf, components, REPO, SITE } from '@/lib/site';
 
 type Params = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -34,16 +37,18 @@ export default async function ComponentPage(props: Params) {
   const api = (allProps as Record<string, { inherits: string[]; props: { name: string; type: string; required: boolean; note: string }[] }>)[c.name];
   return (
     <>
-      <h1>{c.name}</h1>
-      <p className="lead">{c.description}</p>
-      <Demo name={c.name} height={c.height} />
-      <h2>Code</h2>
-      <Code>{source}</Code>
+      <PageHead
+        color={berryOf(c.group)}
+        crumb={<><Link href="/components/">Components</Link> / <Link href={`/components/#${c.group.toLowerCase()}`}>{c.group}</Link></>}
+        title={c.name}
+        lead={c.description}
+      />
+      <h2 className="fd-sr" id="example">Example</h2>
+      <ViewTabs name={c.name} preview={<Demo name={c.name} height={c.height} />} code={<Code>{source}</Code>} />
       {extra.map((e) => (
         <section key={e.id}>
           <h2>{e.title}</h2>
-          <Example id={e.id} />
-          <Code>{e.source.trim()}</Code>
+          <ViewTabs name={e.title} preview={<Example id={e.id} />} code={<Code>{e.source.trim()}</Code>} />
         </section>
       ))}
       <h2>Install</h2>

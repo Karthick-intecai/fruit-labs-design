@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import Link from 'next/link';
 import { Code } from '@/components/Code';
+import { PageHead } from '@/components/PageHead';
+import { ViewTabs } from '@/components/ViewTabs';
 import { TemplateView } from '@/components/TemplateView';
 import templates from '@/content/templates.json';
 import { SITE } from '@/lib/site';
@@ -24,13 +27,13 @@ export default async function TemplatePage(props: Params) {
   const source = readFileSync(join(process.cwd(), `src/templates/${t.slug}.jsx`), 'utf8').replace(/^'use client';\n/, '');
   return (
     <>
-      <h1>{t.title}</h1>
-      <p className="lead">{t.description}</p>
-      <TemplateView slug={t.slug} />
+      <PageHead color="tangerine" crumb={<Link href="/templates/">Templates</Link>} title={t.title} lead={t.description} />
+      <h2 className="fd-sr" id="example">Example</h2>
+      <ViewTabs name={t.title} preview={<TemplateView slug={t.slug} />} code={<Code>{source.trim()}</Code>} />
       <h2>Install</h2>
       <Code>{`npx shadcn@latest add ${SITE}/r/template-${t.slug}.json`}</Code>
-      <h2>Code</h2>
-      <Code>{source.trim()}</Code>
+      <h2>Made with</h2>
+      <p>{t.uses}</p>
     </>
   );
 }

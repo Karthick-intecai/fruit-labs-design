@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
 import { Code } from '@/components/Code';
 import { SITE } from '@/lib/site';
 import { PROMPT } from '@/lib/prompt';
@@ -12,8 +13,7 @@ export default function Agents() {
   const rules = guide.split('## Rules for coding agents')[1].trim();
   return (
     <>
-      <h1>AI coding agents</h1>
-      <p className="lead">Make Claude Code, Cursor, Codex, Copilot and others use Fruit Design correctly.</p>
+      <PageHead crumb="Docs" color="grape" title="AI coding agents" lead={<>Make Claude Code, Cursor, Codex, Copilot and others use Fruit Design correctly.</>} />
       <h2>One prompt does the setup</h2>
       <p>Your agent connects the MCP server, reads your requirements and picks the components.</p>
       <Code>{PROMPT}</Code>

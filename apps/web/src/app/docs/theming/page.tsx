@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
 import { Code } from '@/components/Code';
 
 export const metadata: Metadata = { title: 'Theming', description: "Theme Fruit Design with CSS variables: light and dark mode, accent colour, radius and fonts." };
@@ -6,8 +7,7 @@ export const metadata: Metadata = { title: 'Theming', description: "Theme Fruit 
 export default function Theming() {
   return (
     <>
-      <h1>Theming</h1>
-      <p className="lead">Every colour has a light and a dark value, held in CSS variables.</p>
+      <PageHead crumb="Docs" color="grape" title="Theming" lead={<>Every colour has a light and a dark value, held in CSS variables.</>} />
       <h2>Light and dark</h2>
       <p>Set <code>data-theme</code> on <code>html</code>. Without it, the tokens follow the operating system.</p>
       <Code>{`<html data-theme="dark">`}</Code>

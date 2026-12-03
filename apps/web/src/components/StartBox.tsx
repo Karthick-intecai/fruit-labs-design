@@ -1,11 +1,9 @@
 'use client';
 import { useState } from 'react';
 import { CopyButton, SegmentedControl } from '@fruit-labs/design';
-import { PROMPT } from '@/lib/prompt';
 import { SITE } from '@/lib/site';
 
 const options = {
-  prompt: { label: 'AI prompt', hint: 'Paste into Claude Code, Cursor, Codex or Copilot', text: PROMPT },
   npm: { label: 'npm', hint: 'React 18 or newer', text: 'npm install @fruit-labs/design' },
   shadcn: { label: 'shadcn', hint: 'Copies the source into your project', text: `npx shadcn@latest add ${SITE}/r/all.json` },
   mcp: { label: 'MCP', hint: 'Live component docs for your agent', text: `claude mcp add --transport http fruit-design ${SITE}/mcp` },
@@ -13,7 +11,7 @@ const options = {
 type Key = keyof typeof options;
 
 export function StartBox() {
-  const [key, setKey] = useState<Key>('prompt');
+  const [key, setKey] = useState<Key>('npm');
   const o = options[key];
   return (
     <div className="start">

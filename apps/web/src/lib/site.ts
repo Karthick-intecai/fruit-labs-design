@@ -12,6 +12,10 @@ export const components = data as Component[];
 const ORDER = ['Foundations', 'Layout', 'Actions', 'Selection', 'Adjust', 'Forms', 'Display', 'Data', 'Charts', 'Feedback', 'Overlays', 'Navigation', 'Content', 'Agentic'];
 export const groups = ORDER.map((group) => ({ group, items: components.filter((c) => c.group === group) })).filter((g) => g.items.length);
 
+const BERRIES = ['cherry', 'tangerine', 'grape'] as const;
+// Each component group has one Berry Trio colour, in order.
+export const berryOf = (group: string) => BERRIES[Math.max(0, groups.findIndex((g) => g.group === group)) % 3];
+
 export const docs = [
   { href: '/docs/installation/', title: 'Installation' },
   { href: '/docs/theming/', title: 'Theming' },

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
 import { ThemeBuilder } from '@/components/ThemeBuilder';
 
 export const metadata: Metadata = { title: 'Theme builder', description: "Pick an accent colour, corner size and font, preview it, and copy the CSS for your app." };
@@ -6,8 +7,7 @@ export const metadata: Metadata = { title: 'Theme builder', description: "Pick a
 export default function Themes() {
   return (
     <>
-      <h1>Theme builder</h1>
-      <p className="lead">Pick an accent, corner size and font, then copy the CSS into your app. Nothing leaves your browser.</p>
+      <PageHead crumb="Themes" color="cherry" title="Theme builder" lead={<>Pick an accent, corner size and font, then copy the CSS into your app. Nothing leaves your browser.</>} />
       <ThemeBuilder />
     </>
   );

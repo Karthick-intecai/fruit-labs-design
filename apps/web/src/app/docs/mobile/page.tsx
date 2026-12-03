@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
 import { Code } from '@/components/Code';
 
 export const metadata: Metadata = { title: 'Flutter, Expo & React Native', description: "Download Fruit Design tokens for Flutter, Expo and React Native." };
@@ -6,10 +7,7 @@ export const metadata: Metadata = { title: 'Flutter, Expo & React Native', descr
 export default function Mobile() {
   return (
     <>
-      <h1>Flutter, Expo &amp; React Native</h1>
-      <p className="lead">
-        Take the Fruit Design tokens into your mobile app and build the widgets natively. There are no ready-made mobile components.
-      </p>
+      <PageHead crumb="Docs" color="grape" title="Flutter, Expo & React Native" lead={<>Take the Fruit Design tokens into your mobile app and build the widgets natively. There are no ready-made mobile components.</>} />
       <h2>Download</h2>
       <ul>
         <li><a href="/tokens/fruit_tokens.dart" download>fruit_tokens.dart</a>: Flutter</li>

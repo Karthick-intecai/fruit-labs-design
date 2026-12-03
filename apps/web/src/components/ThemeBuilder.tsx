@@ -22,7 +22,7 @@ export function ThemeBuilder() {
         <fieldset>
           <legend>Accent</legend>
           {Object.entries(presets).map(([name, hex]) => (
-            <button key={name} className="dot" style={{ background: hex }} aria-label={name} aria-pressed={accent === hex} onClick={() => setAccent(hex)} />
+            <button key={name} className="pick" style={{ background: hex }} aria-label={name} aria-pressed={accent === hex} onClick={() => setAccent(hex)} />
           ))}
           <label>
             Custom <input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} />

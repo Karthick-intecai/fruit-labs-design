@@ -1,20 +1,19 @@
 import Link from 'next/link';
 import { Button, Icon } from '@fruit-labs/design';
+import { CopyPrompt } from '@/components/CopyPrompt';
 import { Demo } from '@/components/Demo';
 import { Examples } from '@/components/Examples';
+import { BuildStep, PasteStep } from '@/components/Home';
+import { Berries } from '@/components/PageHead';
 import { StartBox } from '@/components/StartBox';
-import { components, groups } from '@/lib/site';
+import { PROMPT } from '@/lib/prompt';
+import { berryOf, components, groups } from '@/lib/site';
 
 const features = [
-  { icon: 'moon', color: 'grape', title: 'Light and dark', text: 'Every colour has both values. Follows the system or your own switch.' },
-  { icon: 'play', color: 'cherry', title: 'Made for agent apps', text: 'Chat, tool calls, plans, approvals, diffs and artifacts, ready to use.' },
-  { icon: 'grid', color: 'tangerine', title: 'Any web stack', text: 'React components, or plain CSS and tokens for Vue, Svelte, Django and more.' },
-  { icon: 'copy', color: 'lime', title: 'Own the code', text: 'Install from npm or copy the source with the shadcn CLI. MIT licensed.' },
-];
-const showcase = [
-  ['PromptInput', 'ApprovalCard', 'SegmentedControl', 'Progress'],
-  ['StatTile', 'Button', 'ToolCall', 'Rating'],
-  ['Switch', 'AgentPlan', 'Slider', 'TokenMeter'],
+  { icon: 'moon', color: 'grape', title: 'Light and dark', text: 'Every screen looks right in both, with no extra work.' },
+  { icon: 'check', color: 'lime', title: 'Easy for everyone to use', text: 'Clear text, big touch areas and keyboard support are built in.' },
+  { icon: 'grid', color: 'tangerine', title: 'Phone to desktop', text: 'Layouts adapt to the screen they are on.' },
+  { icon: 'star', color: 'cherry', title: 'Free to use', text: 'Open source with an MIT licence, for personal and paid projects.' },
 ];
 
 const jsonLd = {
@@ -35,42 +34,68 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="hero">
-        <Link className="pill" href="/docs/mcp/">New: MCP server for your coding agent →</Link>
-        <h1>
-          Interfaces that feel <span className="fruity">fresh</span>.
-        </h1>
-        <p className="lead">
-          Fruit Design is {components.length} calm, glassy, rounded components for web apps and AI products. Open source.
-        </p>
-        <div className="actions">
-          <Button size="lg" href="/docs/installation/">Get started</Button>
-          <Button size="lg" variant="gray" href="/components/">Browse components</Button>
+        <div className="hero-copy">
+          <h1>Interfaces that feel fresh.</h1>
+          <p className="lead">
+            Copy one prompt into your AI coding tool. It builds your app with {components.length} polished, ready-made pieces. No design skills needed.
+          </p>
+          <div className="actions">
+            <CopyPrompt />
+            <Button size="lg" variant="gray" href="#steps">How it works</Button>
+          </div>
+          <details className="full-prompt">
+            <summary>Read the full prompt</summary>
+            <pre tabIndex={0}>{PROMPT}</pre>
+          </details>
         </div>
-        <StartBox />
+        <div className="stage">
+          <Berries className="berry-stage" />
+          <div className="glass g1"><Demo name="Calendar" /></div>
+          <div className="glass g2"><Demo name="StatTile" /></div>
+        </div>
+      </section>
+
+      <section className="steps" id="steps" aria-label="How it works">
+        <div className="stand on-cherry">
+          <Berries className="crop" />
+          <h2>1. Copy</h2>
+          <p>Take the prompt. It tells your AI tool everything it needs.</p>
+          <div className="step-end"><CopyPrompt variant="gray" /></div>
+        </div>
+        <div className="stand on-tangerine">
+          <Berries className="crop" />
+          <h2>2. Paste</h2>
+          <p>Open your project in Claude Code, Cursor, Codex or Copilot and paste it in the chat.</p>
+          <div className="step-end"><PasteStep /></div>
+        </div>
+        <div className="stand on-grape">
+          <Berries className="crop" />
+          <h2>3. Build</h2>
+          <p>Say what your app is for and watch. It picks the pieces and makes the screens.</p>
+          <div className="step-end"><BuildStep /></div>
+        </div>
       </section>
 
       <section className="block">
-        <h2>Whole screens, same pieces</h2>
-        <p className="lead">Describe your app to your agent and it assembles screens like these from the library.</p>
+        <h2>Screens you can ask for</h2>
+        <p className="lead">Each one is made from the same pieces. Pick one to see it.</p>
         <Examples />
       </section>
 
       <section className="block">
         <h2>Play with it</h2>
-        <p className="lead">These are the real components, not pictures.</p>
+        <p className="lead">These are real. Click, type and drag.</p>
         <div className="bento">
-          {showcase.map((column, i) => (
-            <div key={i}>
-              {column.map((n) => <Demo key={n} name={n} />)}
-            </div>
-          ))}
+          <div><Demo name="PromptInput" /><Demo name="LineChart" /></div>
+          <div><Demo name="Slider" /><Demo name="Progress" /><Demo name="Rating" /><Demo name="SegmentedControl" /></div>
+          <div><Demo name="DonutChart" /><Demo name="Button" /></div>
         </div>
       </section>
 
       <section className="block features">
         {features.map((f) => (
           <div className="card" key={f.title}>
-            <span className="tile" style={{ background: `var(--fruit-${f.color})` }}><Icon name={f.icon} /></span>
+            <span className="tile" style={{ background: `var(--tile-${f.color})` }}><Icon name={f.icon} /></span>
             <strong>{f.title}</strong>
             <p>{f.text}</p>
           </div>
@@ -82,19 +107,29 @@ export default function Home() {
         <div className="chips">
           {groups.map((g) => (
             <Link key={g.group} href={`/components/#${g.group.toLowerCase()}`}>
-              {g.group} <span>{g.items.length}</span>
+              <i className={`sdot dot-${berryOf(g.group)}`} />{g.group} <span>{g.items.length}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="block cta">
-        <h2>Start building</h2>
-        <p className="lead">One command, or one prompt to your agent.</p>
-        <div className="actions">
-          <Button size="lg" href="/docs/installation/">Installation guide</Button>
-          <Button size="lg" variant="gray" href="/docs/agents/">Use with AI agents</Button>
+      <section className="block dev">
+        <div>
+          <h2>For developers</h2>
+          <p className="lead">React components, plain CSS and tokens, or the source in your own project.</p>
+          <div className="actions">
+            <Button href="/docs/installation/">Installation guide</Button>
+            <Button variant="gray" href="/docs/mcp/">MCP server</Button>
+          </div>
         </div>
+        <StartBox />
+      </section>
+
+      <section className="cta on-grape">
+        <Berries className="crop" />
+        <h2>Try it on your project.</h2>
+        <p>One prompt is all it takes to start.</p>
+        <CopyPrompt variant="gray" />
       </section>
     </>
   );

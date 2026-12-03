@@ -5,7 +5,8 @@ _Last updated: 2026-12-03 by Claude_
 Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm packages, MCP.
 
 ## In progress
-- Nothing. v0.4.0 released 2026-12-03: site and MCP live, both npm packages published, tag and GitHub release done.
+- Nothing. Docs site redesign approved by the user 2026-12-03; see Log.
+- v0.4.0 released 2026-12-03: site and MCP live, both npm packages published, tag and GitHub release done.
 
 ## Next steps
 1. Check visits appear in Cloudflare Web Analytics (token is in apps/web/src/app/layout.tsx).
@@ -13,6 +14,8 @@ Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm pack
 3. See CHECKLIST.md "After launch".
 
 ## Decisions
+- 2026-12-03: Commits have the user as sole author: no Co-Authored-By or AI attribution lines.
+- 2026-12-03: Site look: colour blocks lead, plus big berries and glass. Homepage is for non-technical people (copy prompt, paste, build).
 - 2026-12-03: MIT + TRADEMARK.md (open source; names protected). Copyright "Fruit Labs".
 - 2026-12-03: No native Expo components; guide page only.
 - 2026-12-03: Remote MCP is a Worker beside the static export; a stdio package shares its core.
@@ -27,6 +30,7 @@ Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm pack
 - [x] 4 page templates  - [x] 5 theme builder  - [x] 6 `init` CLI  - [x] 7 RTL + i18n
 
 ## Log
+- 2026-12-03: Site redesign (PageHead, Toc, ViewTabs, CopyPrompt, ComponentList, Thumb). Keep heading styles scoped to direct children of main so they do not leak into previews.
 - 2026-12-03: SEO (canonicals, unique descriptions, titles, JSON-LD, npm keywords, GitHub topics). User still to add Search Console and Bing. npm keywords ship with the next publish.
 - 2026-12-03: Released v0.4.0 (npm uses staged publishing: placeholder showed for a few minutes).
 - 2026-12-03: v0.4.0 roadmap (tests, TS, props/examples, templates, themes, init, RTL/i18n) done; all tests pass. Not committed.
