@@ -1,17 +1,17 @@
 # Project memory
-_Last updated: 2026-12-03 by Claude_
+_Last updated: 2026-12-03 by Codex_
 
 ## Current goal
-Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm packages, MCP.
+Fruit Design 0.5.1 and MCP 0.2.1 are released and verified across GitHub, npm, and Cloudflare.
 
 ## In progress
-- Nothing. v0.5.1 and MCP 0.2.1 released 2026-12-03: site, MCP, npm, tag and GitHub release done.
+- No release work in progress.
 
 ## Next steps
-0. Not tested yet: real phone (touch date drag), Safari.
-1. Check visits appear in Cloudflare Web Analytics (token is in apps/web/src/app/layout.tsx).
-2. Try the homepage AI prompt in an empty project with a real agent.
-3. See CHECKLIST.md "After launch".
+1. Test touch date dragging on a real phone and verify Safari.
+2. Check visits appear in Cloudflare Web Analytics (configuration is in apps/web/src/app/layout.tsx).
+3. Try the homepage AI prompt in an empty project with a real agent.
+4. See CHECKLIST.md "After launch".
 
 ## Decisions
 - 2026-12-03: Agents update the library to the latest version without asking, then check the app, undo if broken, and report (user's choice). Project rules that pin or ask first win.
@@ -32,6 +32,7 @@ Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm pack
 - [x] 4 page templates  - [x] 5 theme builder  - [x] 6 `init` CLI  - [x] 7 RTL + i18n
 
 ## Log
+- 2026-12-03: Verified GitHub v0.5.1 at `3de2efc`, npm `latest` at design 0.5.1 and design-mcp 0.2.1, and Cloudflare production Worker `4f11d1fb-c466-4b38-aadc-3bdf2058aab4`. The site's version endpoint returns 0.5.1, live MCP `initialize` returns 0.2.1, and live MCP `get_changelog` matches the site's changelog exactly. Local production build and all four unit tests passed.
 - 2026-12-03: 0.5.0 / MCP 0.2.0: range drag in Calendar and DatePicker, all corners follow --radius-*, custom styles guide (apps/web/src/content/custom-styles.md feeds the page, MCP get_custom_styles and llms-full.txt).
 - 2026-12-03: Site redesign (PageHead, Toc, ViewTabs, CopyPrompt, ComponentList, Thumb). Keep heading styles scoped to direct children of main so they do not leak into previews.
 - 2026-12-03: SEO (canonicals, unique descriptions, titles, JSON-LD, npm keywords, GitHub topics). User still to add Search Console and Bing. npm keywords ship with the next publish.
