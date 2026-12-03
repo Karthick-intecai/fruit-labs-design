@@ -1,0 +1,48 @@
+import type { Metadata, Viewport } from 'next';
+import { DM_Sans } from 'next/font/google';
+import '@fruit-labs/design/tokens.css';
+import '@fruit-labs/design/styles.css';
+import './globals.css';
+import { Shell } from '@/components/Shell';
+import { SITE } from '@/lib/site';
+
+const font = DM_Sans({ subsets: ['latin'], variable: '--font-dm' });
+const description = 'Calm, glassy, rounded React components and CSS for web apps, in light and dark. Open source by Fruit Labs.';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  title: { default: 'Fruit Design', template: '%s · Fruit Design' },
+  description,
+  openGraph: { siteName: 'Fruit Design', description, type: 'website', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Fruit Design' }] },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
+  manifest: '/site.webmanifest',
+  icons: {
+    icon: [
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+};
+export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
+
+// Set the theme before first paint so there is no flash.
+const themeScript = `try{var t=localStorage.getItem('fd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
+// Cloudflare Web Analytics (cookie-free). Off until the token is set at build time.
+const cfToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={font.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <Shell>{children}</Shell>
+        {cfToken && (
+          <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })} />
+        )}
+      </body>
+    </html>
+  );
+}

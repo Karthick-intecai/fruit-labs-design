@@ -1,0 +1,62 @@
+{
+  "name": "@fruit-labs/design",
+  "version": "0.4.0",
+  "description": "Fruit Design \u2014 calm, glassy, rounded React components and CSS, light and dark.",
+  "license": "MIT",
+  "author": "Fruit Labs",
+  "homepage": "https://design.fruitlabs.online",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fruit-labs-org/fruit-labs-design.git",
+    "directory": "packages/react"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/fruit.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./umd": "./dist/fruit-design.umd.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "@types/react": ">=18",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "esbuild": "^0.28.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^5.9.3"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
+  },
+  "bin": {
+    "fruit-design": "bin/fruit-design.mjs"
+  }
+}

@@ -1,0 +1,1001 @@
+[
+ {
+  "name": "Accordion",
+  "slug": "accordion",
+  "group": "Display",
+  "height": 240,
+  "description": "Expandable sections for FAQs and grouped settings.",
+  "guidelines": "- `multiple` allows several open.",
+  "props": "items: Array<{ value?: string; title: React.ReactNode; content: React.ReactNode }>;\nvalue?: string[];\ndefaultValue?: string[];\nonChange?: (open: string[]) => void;\nmultiple?: boolean;\nclassName?: string;"
+ },
+ {
+  "name": "AgentPlan",
+  "slug": "agent-plan",
+  "group": "Agentic",
+  "height": 260,
+  "description": "Task plan with progress bar and step timeline that updates as the agent works.",
+  "guidelines": "- Update step `status` live; keep step titles as short imperatives.",
+  "props": "title?: React.ReactNode;\nsteps: Array<{ title: React.ReactNode; description?: React.ReactNode; time?: string; status?: 'done' | 'running' | 'pending' | 'error' }>;\nclassName?: string;"
+ },
+ {
+  "name": "AgentStatus",
+  "slug": "agent-status",
+  "group": "Agentic",
+  "height": 70,
+  "description": "Status dot + word for an agent or run: idle, thinking, running, waiting, done, error.",
+  "guidelines": "- `waiting` = needs human input; surface it prominently.",
+  "props": "status?: 'idle' | 'thinking' | 'running' | 'waiting' | 'done' | 'error';\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "AppHeader",
+  "slug": "app-header",
+  "group": "Navigation",
+  "height": 140,
+  "description": "Glass top bar: brand, primary nav, then any right-side children (search, bell, account).",
+  "guidelines": "- Sticky with 12px inset by default; `flat` for a full-bleed bar.",
+  "props": "brand?: React.ReactNode;\nlogo?: React.ReactNode;\nbrandHref?: string;\nlinks?: Array<{ label: React.ReactNode; href?: string; active?: boolean; onClick?: () => void }>;\nflat?: boolean;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ApprovalCard",
+  "slug": "approval-card",
+  "group": "Agentic",
+  "height": 220,
+  "description": "Human-in-the-loop request: what the agent wants to do, risk level, details, Deny / Always allow / Allow once.",
+  "guidelines": "- Say exactly what will happen and where. Show the command or payload in `detail`.\n- High risk uses a red frame and a red confirm; never auto-approve high risk.",
+  "props": "title?: React.ReactNode;\ndescription?: React.ReactNode;\ndetail?: string;\nrisk?: 'low' | 'medium' | 'high';\napproveLabel?: string;\ndenyLabel?: string;\nonApprove?: () => void;\nonDeny?: () => void;\nonAlwaysAllow?: () => void;\nclassName?: string;"
+ },
+ {
+  "name": "ArtifactPanel",
+  "slug": "artifact-panel",
+  "group": "Agentic",
+  "height": 280,
+  "description": "Side panel for an agent's output (document, code, preview) with tabs and actions.",
+  "guidelines": "- Open beside the chat when the agent produces something to keep.",
+  "props": "title: React.ReactNode;\nsubtitle?: React.ReactNode;\nicon?: string;\ntabs?: string[];\ntab?: string;\nonTabChange?: (v: string) => void;\nactions?: React.ReactNode;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "AspectRatio",
+  "slug": "aspect-ratio",
+  "group": "Layout",
+  "height": 180,
+  "description": "Keeps media at a fixed ratio (16:9 default).",
+  "guidelines": "- Children (img/video) fill and crop.",
+  "props": "ratio?: number;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "AttachmentChip",
+  "slug": "attachment-chip",
+  "group": "Agentic",
+  "height": 70,
+  "description": "File attached to a prompt or message, with type tag, name, size and remove.",
+  "guidelines": "- Show above the prompt while composing, under the user message after sending.",
+  "props": "name: string;\nsize?: string;\nonRemove?: () => void;\nclassName?: string;"
+ },
+ {
+  "name": "Autocomplete",
+  "slug": "autocomplete",
+  "group": "Forms",
+  "height": 330,
+  "description": "Combobox: type to filter suggestions (or fetch them with onSearch + loading), match highlighted, keyboard navigation, free text allowed.",
+  "guidelines": "- Static lists: pass `options`. Remote data: set `filter={false}`, fetch in `onSearch`, show `loading`.\n- `onSelect(option)` fires on pick; `onSubmit(text)` on Enter with free text.\n- Also exported as `Combobox`.",
+  "props": "options?: Array<string | SelectOption>;\nvalue?: string;\ndefaultValue?: string;\nonChange?: (text: string) => void;\nonSelect?: (option: SelectOption) => void;\nonSearch?: (q: string) => void;\nonSubmit?: (text: string) => void;\nloading?: boolean;\nfilter?: boolean;\nlimit?: number;\nallowFreeText?: boolean;\nopenOnFocus?: boolean;\nclearable?: boolean;\nlabel?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\nplaceholder?: string;\nicon?: string | null;\nprefix?: string | React.ReactNode; // inline text/icon name/node before the value, e.g. '$' or 'https://'\nsuffix?: string | React.ReactNode; // inline after the value, e.g. 'kg' or '.com'\nsize?: 'sm' | 'md' | 'lg';\npill?: boolean;\nemptyText?: string;\nfooter?: React.ReactNode;\ndefaultOpen?: boolean;\ndisabled?: boolean;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Avatar",
+  "slug": "avatar",
+  "group": "Display",
+  "height": 80,
+  "description": "Round avatar: image or initials on a fruit color derived from the name.",
+  "guidelines": "- Sizes 24 (dense), 32 (tables), 40 (default), 56+ (profiles).",
+  "props": "name?: string;\nsrc?: string;\nsize?: number;\ncolor?: string;\nclassName?: string;"
+ },
+ {
+  "name": "AvatarGroup",
+  "slug": "avatar-group",
+  "group": "Display",
+  "height": 80,
+  "description": "Overlapping avatars with a +N overflow.",
+  "guidelines": "- Show up to 4; more collapse into +N.",
+  "props": "people: Array<string | { name: string; src?: string }>;\nmax?: number;\nsize?: number;\nclassName?: string;"
+ },
+ {
+  "name": "Badge",
+  "slug": "badge",
+  "group": "Display",
+  "height": 80,
+  "description": "Small status label; tone pairs color with a word.",
+  "guidelines": "- Status must be readable without color: always write the status word.\n- `dot` adds a leading dot for list/table statuses.",
+  "props": "tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';\ndot?: boolean;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Banner",
+  "slug": "banner",
+  "group": "Feedback",
+  "height": 120,
+  "description": "Page-level persistent message across the top of a page or section.",
+  "guidelines": "- Use for account or system state (payment failed, maintenance). Offer one action.",
+  "props": "tone?: 'info' | 'success' | 'warning' | 'danger';\nicon?: string;\naction?: React.ReactNode;\nonDismiss?: () => void;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "BarChart",
+  "slug": "bar-chart",
+  "group": "Charts",
+  "height": 330,
+  "description": "Grouped or stacked bars on one axis with hover tooltip, legend (2+ series) and a table view.",
+  "guidelines": "- Colors come from --chart-1…5 in fixed order; 6+ series fold into Other.\n- Bars start at zero; values in tooltip, not on every bar.\n- `stacked` for part-to-whole over categories.",
+  "props": "labels: string[];\nseries: Array<{ name: string; data: number[]; color?: string }>;\nstacked?: boolean;\nheight?: number;\ntitle?: React.ReactNode;\nsubtitle?: React.ReactNode;\nformat?: (v: number) => string;\nxLabel?: string;\nallowTable?: boolean;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Breadcrumbs",
+  "slug": "breadcrumbs",
+  "group": "Navigation",
+  "height": 70,
+  "description": "Path to the current page; last item is the current page.",
+  "guidelines": "- Show from the workspace root; truncate middle items on narrow screens.",
+  "props": "items: Array<{ label: React.ReactNode; href?: string; onClick?: () => void }>;\nclassName?: string;"
+ },
+ {
+  "name": "Button",
+  "slug": "button",
+  "group": "Actions",
+  "height": 150,
+  "description": "Capsule button in five styles and three sizes, with optional icons and a loading state.",
+  "guidelines": "- One `filled` button per view: the primary action. `tinted`/`gray` for secondary, `plain` for inline and tertiary.\n- `destructive` (tinted) in menus and lists; `danger` (filled red) only in the confirm step.\n- Label with a verb: Save, Invite, Delete project. Sizes: lg 50 (phone/hero), md 36 (default web), sm 28 (toolbars, tables).\n- Pass `href` to render a link that looks like a button.",
+  "props": "variant?: 'filled' | 'tinted' | 'gray' | 'plain' | 'destructive' | 'danger' | 'glass';\nsize?: 'sm' | 'md' | 'lg';\nicon?: string | React.ReactNode;\niconRight?: string | React.ReactNode;\nloading?: boolean;\nblock?: boolean;\nhref?: string;\ndisabled?: boolean;\nonClick?: (e: React.MouseEvent) => void;\ntype?: 'button' | 'submit' | 'reset';\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ButtonGroup",
+  "slug": "button-group",
+  "group": "Actions",
+  "height": 80,
+  "description": "Groups related buttons; `attached` joins them into one capsule.",
+  "guidelines": "- Attached groups: same variant for every button.",
+  "props": "attached?: boolean;\nlabel?: string;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Calendar",
+  "slug": "calendar",
+  "group": "Forms",
+  "height": 380,
+  "description": "Inline month calendar (single or range).",
+  "guidelines": "- Use inline in booking flows; otherwise use DatePicker.",
+  "props": "mode?: 'single' | 'range';\nvalue?: any;\ndefaultValue?: any;\nonChange?: (value: any) => void;\nmin?: Date;\nmax?: Date;\nclassName?: string;"
+ },
+ {
+  "name": "Callout",
+  "slug": "callout",
+  "group": "Feedback",
+  "height": 220,
+  "description": "Inline tinted message in the page flow: info, success, warning, danger.",
+  "guidelines": "- Short title + one sentence. Danger callouts are announced (role=alert).",
+  "props": "tone?: 'info' | 'success' | 'warning' | 'danger';\ntitle?: React.ReactNode;\nicon?: string;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Card",
+  "slug": "card",
+  "group": "Display",
+  "height": 180,
+  "description": "Content container on surface with optional title, subtitle and header actions.",
+  "guidelines": "- Radius 22, padding 24. Inner elements use radius 14 (concentric).\n- `flat` removes the shadow; `inset` sits on surface-2 inside another card.",
+  "props": "title?: React.ReactNode;\nsubtitle?: React.ReactNode;\nactions?: React.ReactNode;\nvariant?: 'default' | 'flat' | 'inset';\nas?: keyof JSX.IntrinsicElements;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Carousel",
+  "slug": "carousel",
+  "group": "Display",
+  "height": 260,
+  "description": "Slides with prev/next glass buttons and dots; keyboard and screen-reader labelled.",
+  "guidelines": "- Never auto-advance without a pause control.",
+  "props": "index?: number;\ndefaultIndex?: number;\nonIndexChange?: (i: number) => void;\nloop?: boolean;\nlabel?: string;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ChatMessage",
+  "slug": "chat-message",
+  "group": "Agentic",
+  "height": 300,
+  "description": "One chat turn: user bubble on the right, assistant text on the left with avatar, attachments and actions.",
+  "guidelines": "- Assistant replies are unboxed text for readability; user messages sit in a fill bubble.\n- Set `streaming` while tokens arrive (blinking caret). Put MessageActions under finished replies.",
+  "props": "role?: 'user' | 'assistant' | 'system';\nname?: string;\navatar?: React.ReactNode;\nstreaming?: boolean;\nattachments?: React.ReactNode;\nactions?: React.ReactNode;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Checkbox",
+  "slug": "checkbox",
+  "group": "Selection",
+  "height": 160,
+  "description": "Checkbox with checked, unchecked and indeterminate states, plus required, hint and visible error.",
+  "guidelines": "- Use in forms, lists and table selection. Indeterminate = some children selected.\n- Consent boxes: `required` + `error`. With useForm: `<Checkbox {...f.field('terms', 'checked')}>I accept the terms</Checkbox>`; the error appears under the box on submit and when it's unticked again.",
+  "props": "checked?: boolean;\ndefaultChecked?: boolean;\nindeterminate?: boolean;\nonChange?: (checked: boolean) => void;\nonBlur?: () => void;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\ndisabled?: boolean;\nname?: string;\nlabel?: string;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Chip",
+  "slug": "chip",
+  "group": "Selection",
+  "height": 90,
+  "description": "Filter chip: toggles a filter on or off, or shows a removable applied filter.",
+  "guidelines": "- `selected` shows a check and inverts. `variant=\"dashed\"` for an 'add filter' affordance. `onRemove` adds an ×.",
+  "props": "selected?: boolean;\nicon?: string;\nvariant?: 'default' | 'dashed';\nonRemove?: () => void;\nonClick?: (e: React.MouseEvent) => void;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Citation",
+  "slug": "citation",
+  "group": "Agentic",
+  "height": 60,
+  "description": "Inline numbered citation marker linking to a source.",
+  "guidelines": "- Place after the sentence it supports.",
+  "props": "n: number;\nhref?: string;"
+ },
+ {
+  "name": "CodeBlock",
+  "slug": "code-block",
+  "group": "Content",
+  "height": 150,
+  "description": "Monospace code panel with title and copy button.",
+  "guidelines": "- Use for snippets, commands and JSON. No syntax colors by default; bring your own highlighter if needed.",
+  "props": "code: string;\nlanguage?: string;\ntitle?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Collapsible",
+  "slug": "collapsible",
+  "group": "Display",
+  "height": 120,
+  "description": "Single show/hide section.",
+  "guidelines": "- For many sections use Accordion.",
+  "props": "title: React.ReactNode;\nopen?: boolean;\ndefaultOpen?: boolean;\nonOpenChange?: (open: boolean) => void;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ColorPicker",
+  "slug": "color-picker",
+  "group": "Forms",
+  "height": 170,
+  "description": "Swatch grid plus hex field.",
+  "guidelines": "- Pass your brand colors as `swatches`.",
+  "props": "value?: string;\ndefaultValue?: string;\nonChange?: (hex: string) => void;\nswatches?: string[];\nlabel?: string;\nhint?: React.ReactNode;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "CommandPalette",
+  "slug": "command-palette",
+  "group": "Overlays",
+  "height": 460,
+  "description": "⌘K command menu: search, grouped results, keyboard first.",
+  "guidelines": "- Open with `useHotkey('k', ...)`. Group by Suggestions, then entities.",
+  "props": "open: boolean;\nonClose?: () => void;\ngroups: Array<{ label: string; items: Array<{ label: string; icon?: string; shortcut?: string; onSelect?: () => void }> }>;\nplaceholder?: string;\nlabel?: string;\ncontained?: boolean;"
+ },
+ {
+  "name": "ConfirmDialog",
+  "slug": "confirm-dialog",
+  "group": "Overlays",
+  "height": 380,
+  "description": "Alert dialog that confirms an action; `tone=\"danger\"` for destructive ones.",
+  "guidelines": "- Name the object and the consequence: \"Delete ‘Billing migration’? 14 files will be removed.\"\n- Cancel first, confirm second; the confirm label repeats the verb.",
+  "props": "open: boolean;\ntitle: React.ReactNode;\ndescription?: React.ReactNode;\ntone?: 'default' | 'danger';\nicon?: string;\nconfirmLabel?: string;\ncancelLabel?: string;\nloading?: boolean;\nonConfirm?: () => void;\nonCancel?: () => void;\ncontained?: boolean;\nclassName?: string;"
+ },
+ {
+  "name": "Container",
+  "slug": "container",
+  "group": "Layout",
+  "height": 70,
+  "description": "Centered page container with max width and responsive side padding.",
+  "guidelines": "- Default 1200px; use 720 for reading pages and forms.",
+  "props": "width?: number | string;\nas?: keyof JSX.IntrinsicElements;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ContextMenu",
+  "slug": "context-menu",
+  "group": "Overlays",
+  "height": 280,
+  "description": "Right-click menu on any area; same items API as Menu.",
+  "guidelines": "- Always offer the same actions elsewhere (toolbar or row menu): right-click is invisible.",
+  "props": "items: MenuProps['items'];\nlabel?: string;\ndefaultOpen?: boolean;\ndefaultPosition?: { x: number; y: number };\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ConversationList",
+  "slug": "conversation-list",
+  "group": "Agentic",
+  "height": 260,
+  "description": "Sidebar list of chats or agent runs, grouped by date, with live status.",
+  "guidelines": "- Groups: Today, Yesterday, Previous 7 days. Titles are auto-summaries.",
+  "props": "groups: Array<{ label: string; items: Array<{ title: string; href?: string; active?: boolean; status?: string; onClick?: () => void }> }>;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "CopyButton",
+  "slug": "copy-button",
+  "group": "Actions",
+  "height": 80,
+  "description": "Icon button that copies text to the clipboard and confirms with a check.",
+  "guidelines": "- Use next to code, IDs, links and API keys (masked).",
+  "props": "text: string;\nlabel?: string;\nvariant?: 'plain' | 'gray' | 'tinted';\nclassName?: string;"
+ },
+ {
+  "name": "CountBadge",
+  "slug": "count-badge",
+  "group": "Display",
+  "height": 70,
+  "description": "Red numeric badge for unread counts.",
+  "guidelines": "- Caps at `max` (99+). Give it a `label` like \"3 unread\".",
+  "props": "count: number;\nmax?: number;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "CurrencyInput",
+  "slug": "currency-input",
+  "group": "Forms",
+  "height": 140,
+  "description": "Money amount with the currency symbol, locale grouping (12,00,000 in en-IN), and an attached currency code.",
+  "guidelines": "- Value is a number (or null). Shows raw digits while editing, formatted on blur.\n- Use for salary/CTC, prices and budgets; set `currency` and `locale`.",
+  "props": "value?: number | null;\ndefaultValue?: number | null;\nonChange?: (value: number | string | null) => void;\ncurrency?: string;\nlocale?: string;\ndecimals?: number;\nshowCode?: boolean;\nlabel?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\nplaceholder?: string;\nsize?: 'sm' | 'md' | 'lg';\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "DatePicker",
+  "slug": "date-picker",
+  "group": "Forms",
+  "height": 440,
+  "description": "Date or date-range field that opens a calendar popover.",
+  "guidelines": "- `mode=\"range\"` picks start then end. Weeks start Monday; output uses the user's locale.",
+  "props": "mode?: 'single' | 'range';\nvalue?: Date | { start: Date; end: Date | null } | null;\ndefaultValue?: Date | { start: Date; end: Date | null } | null;\nonChange?: (value: any) => void;\nlabel?: string;\nplaceholder?: string;\nmin?: Date;\nmax?: Date;\nclassName?: string;"
+ },
+ {
+  "name": "DiffView",
+  "slug": "diff-view",
+  "group": "Agentic",
+  "height": 200,
+  "description": "Unified diff of a proposed code change with +/− counts.",
+  "guidelines": "- Pair with an ApprovalCard before applying edits.",
+  "props": "lines: string[]; // each starts with '+', '-' or ' '\nfilename?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Divider",
+  "slug": "divider",
+  "group": "Display",
+  "height": 60,
+  "description": "1px hairline separator.",
+  "guidelines": "- Prefer spacing over dividers; use between unrelated groups.",
+  "props": "className?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "DonutChart",
+  "slug": "donut-chart",
+  "group": "Charts",
+  "height": 260,
+  "description": "Part-to-whole for ≤5 slices with center total, hover detail and % legend.",
+  "guidelines": "- More than 5 parts: use a bar chart.",
+  "props": "data: Array<{ label: string; value: number; color?: string }>;\nsize?: number;\nthickness?: number;\ncenterValue?: React.ReactNode;\ncenterLabel?: string;\ntitle?: React.ReactNode;\nformat?: (v: number) => string;\nallowTable?: boolean;\nclassName?: string;"
+ },
+ {
+  "name": "Drawer",
+  "slug": "drawer",
+  "group": "Overlays",
+  "height": 460,
+  "description": "Side sheet for details and edits without leaving the page; bottom sheet on phones.",
+  "guidelines": "- 400px default (`width` to change). Header title + close; footer actions fill the width.",
+  "props": "open: boolean;\nonClose?: () => void;\ntitle: React.ReactNode;\nfooter?: React.ReactNode;\nwidth?: number | string;\ncontained?: boolean;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "EmptyState",
+  "slug": "empty-state",
+  "group": "Feedback",
+  "height": 240,
+  "description": "What's missing and one action to fix it.",
+  "guidelines": "- Title says what's empty; description says why it matters; one primary action.",
+  "props": "title: React.ReactNode;\ndescription?: React.ReactNode;\nicon?: string;\naction?: React.ReactNode;\nclassName?: string;"
+ },
+ {
+  "name": "Field",
+  "slug": "field",
+  "group": "Forms",
+  "height": 110,
+  "description": "Label + control + hint/error wrapper; adds a required asterisk or an (optional) marker.",
+  "guidelines": "- Children may be a function receiving the generated id for `htmlFor`.\n- Mark the minority: if most fields are required, mark the optional ones with `optional`; otherwise mark `required`.",
+  "props": "label?: React.ReactNode;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\noptional?: boolean;\nid?: string;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren: React.ReactNode | ((id: string) => React.ReactNode);"
+ },
+ {
+  "name": "FileItem",
+  "slug": "file-item",
+  "group": "Forms",
+  "height": 80,
+  "description": "One uploaded or uploading file with type tag, progress or size, and remove.",
+  "guidelines": "- Use under FileUpload or in attachments lists.",
+  "props": "name: string;\nsize?: string;\nprogress?: number;\nonRemove?: () => void;\nclassName?: string;"
+ },
+ {
+  "name": "FileUpload",
+  "slug": "file-upload",
+  "group": "Forms",
+  "height": 220,
+  "description": "Click-or-drop zone with a visible label, custom title, hint, sizes and error; pair with FileItem rows.",
+  "guidelines": "- `label` is the visible field label (and names the zone for screen readers); `title` replaces the 'Choose a file or drag it here' text; `ariaLabel` only when there's no visible label.\n- State accepted types and size in `hint`. `size=\"sm\"` is a one-line zone for dense forms.",
+  "props": "onFiles?: (files: File[]) => void;\naccept?: string;\nmultiple?: boolean;\nlabel?: React.ReactNode;\ntitle?: React.ReactNode;\nhint?: string;\nerror?: React.ReactNode;\nrequired?: boolean;\nsize?: 'sm' | 'md';\ndisabled?: boolean;\nariaLabel?: string;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Form",
+  "slug": "form",
+  "group": "Forms",
+  "height": 640,
+  "description": "Form recipe: grid layout, sections, required fields, inline validation on blur, error summary, submit with loading. Includes useForm(), FormRow and FormSection.",
+  "guidelines": "- `useForm({ initialValues, rules, onSubmit })` returns `field(name)` bindings (value, onChange, onBlur, error, required), `handleSubmit`, `submitting`, `submitted`, `errors`.\n- Rules per field: `required` (true or message), `minLength`, `pattern` + `patternMessage`, `validate(value, values)` → message.\n- Errors appear after a field is blurred or on submit; submit focuses the first invalid field. A rejected `onSubmit` shows `errors._form` (pass it to `<Form error>`).\n- Layout: `<Form columns={2}>`; `<FormRow span=\"full\">` for wide fields; `<FormSection title>` groups related fields. Collapses to one column under 640px.\n- Actions: Cancel (gray) then Submit (filled, `type=\"submit\"`, `loading={submitting}`).",
+  "props": "columns?: number;\ngap?: number;\ntitle?: React.ReactNode;\ndescription?: React.ReactNode;\nerror?: React.ReactNode;\nactions?: React.ReactNode;\nonSubmit?: (e: React.FormEvent) => void;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "GlassPanel",
+  "slug": "glass-panel",
+  "group": "Foundations",
+  "height": 200,
+  "description": "Translucent material: fill + 22px backdrop blur + 180% saturation + a bright top edge.",
+  "guidelines": "- Glass floats ABOVE content (bars, menus, floating buttons, palettes). Never use it for body content or cards in the flow.\n- `strong` for menus, alerts, sidebars; regular for tab bars and toolbars.\n- Glass needs something behind it to read as glass; on a flat background it simply looks like a surface.",
+  "props": "strong?: boolean;\nas?: keyof JSX.IntrinsicElements;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Grid",
+  "slug": "grid",
+  "group": "Layout",
+  "height": 120,
+  "description": "CSS grid with N equal columns or auto-fill by `min` width.",
+  "guidelines": "- `min={240}` for responsive card grids.",
+  "props": "columns?: number;\nmin?: number;\ngap?: number | string;\nas?: keyof JSX.IntrinsicElements;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Heading",
+  "slug": "heading",
+  "group": "Layout",
+  "height": 140,
+  "description": "Semantic heading (h1–h6) mapped to the type ramp.",
+  "guidelines": "- Pick `level` for document structure and `size` for looks when they differ.",
+  "props": "level?: 1 | 2 | 3 | 4 | 5 | 6;\nsize?: 'large-title' | 'title-1' | 'title-2' | 'title-3' | 'headline';\nid?: string;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "HoverCard",
+  "slug": "hover-card",
+  "group": "Overlays",
+  "height": 220,
+  "description": "Preview card on hover/focus of a link or avatar.",
+  "guidelines": "- Content must also be reachable without hover (link to the page).",
+  "props": "trigger: React.ReactNode;\ndefaultOpen?: boolean;\nopenDelay?: number;\nwidth?: number;\nlabel?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Icon",
+  "slug": "icon",
+  "group": "Foundations",
+  "height": 96,
+  "description": "Stroke icon set, 24px grid, 2px stroke, round caps; inherits currentColor.",
+  "guidelines": "- Pass `name` from `Icon.names`; size 16 inline, 18–20 in controls, 22–24 in bars.\n- Decorative by default (`aria-hidden`); pass `label` when the icon alone carries meaning.\n- Never use emoji as icons.",
+  "props": "name: 'chevronRight'|'chevronLeft'|'chevronDown'|'chevronUp'|'updown'|'plus'|'minus'|'check'|'xmark'|'search'|'heart'|'share'|'upload'|'bell'|'home'|'compass'|'person'|'ellipsis'|'trash'|'moon'|'sun'|'grid'|'copy'|'star'|'sidebar'|'photo'|'pencil'|'info'|'warning'|'lock'|'calendar'|'chart'|'settings'|'filter'|'download'|'link'|'mail'|'play'|'music'|'file'|'logout'|'menu' | string;\nsize?: number;\nstrokeWidth?: number;\nlabel?: string;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "IconButton",
+  "slug": "icon-button",
+  "group": "Actions",
+  "height": 90,
+  "description": "Round icon-only button, 44px by default (32 / 56 for sm / lg).",
+  "guidelines": "- Always pass `label`: it becomes the accessible name.\n- `plain` inside toolbars, table rows and cards; `glass` when floating over content.",
+  "props": "icon: string | React.ReactNode;\nlabel: string;\nvariant?: 'gray' | 'filled' | 'tinted' | 'plain' | 'destructive' | 'glass';\nsize?: 'sm' | 'md' | 'lg';\ndisabled?: boolean;\nonClick?: (e: React.MouseEvent) => void;\nclassName?: string;"
+ },
+ {
+  "name": "InputOTP",
+  "slug": "input-otp",
+  "group": "Forms",
+  "height": 110,
+  "description": "One-time code: N boxes, auto-advance, paste fills all, onComplete when full.",
+  "guidelines": "- 6 digits default; `separatorAt={3}` splits 3–3.",
+  "props": "length?: number;\nvalue?: string;\ndefaultValue?: string;\nonChange?: (code: string) => void;\nonComplete?: (code: string) => void;\nalphanumeric?: boolean;\nseparatorAt?: number;\nerror?: boolean;\ndisabled?: boolean;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Kbd",
+  "slug": "kbd",
+  "group": "Display",
+  "height": 70,
+  "description": "Keycap for keyboard shortcuts.",
+  "guidelines": "- One key per Kbd: ⌘ K, not ⌘K.",
+  "props": "className?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "LineChart",
+  "slug": "line-chart",
+  "group": "Charts",
+  "height": 330,
+  "description": "Trend over time: 2px lines, crosshair + tooltip on hover, optional area for one series, table view.",
+  "guidelines": "- One y-axis only; two measures of different scale → two charts.",
+  "props": "labels: string[];\nseries: Array<{ name: string; data: number[]; color?: string }>;\narea?: boolean;\nheight?: number;\ntitle?: React.ReactNode;\nsubtitle?: React.ReactNode;\nformat?: (v: number) => string;\nallowTable?: boolean;\nclassName?: string;"
+ },
+ {
+  "name": "Link",
+  "slug": "link",
+  "group": "Navigation",
+  "height": 60,
+  "description": "Inline text link in accent ink; `external` opens a new tab with an icon.",
+  "guidelines": "- Link text names the destination, never \"click here\".",
+  "props": "href: string;\nexternal?: boolean;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "List",
+  "slug": "list",
+  "group": "Display",
+  "height": 260,
+  "description": "Inset grouped list with optional header and footer; holds ListRow items.",
+  "guidelines": "- Settings and navigation lists. Rows are 52 tall; separators start after the icon tile.",
+  "props": "header?: React.ReactNode;\nfooter?: React.ReactNode;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ListRow",
+  "slug": "list-row",
+  "group": "Display",
+  "height": 80,
+  "description": "One list row: icon tile, title, subtitle, value, trailing control, chevron.",
+  "guidelines": "- Rows with `href`/`onClick` get a chevron and hover.",
+  "props": "title: React.ReactNode;\nsubtitle?: React.ReactNode;\nicon?: string | React.ReactNode;\niconColor?: string;\nvalue?: React.ReactNode;\ntrailing?: React.ReactNode;\nchevron?: boolean;\nhref?: string;\nonClick?: () => void;\nclassName?: string;"
+ },
+ {
+  "name": "Menu",
+  "slug": "menu",
+  "group": "Overlays",
+  "height": 300,
+  "description": "Dropdown or context menu on strong glass; keyboard navigable.",
+  "guidelines": "- Destructive items last, after a separator, with `danger`.\n- Without `trigger` it renders the menu panel alone (for context menus you position).",
+  "props": "items: Array<'-' | { separator: true } | { section: string } | { label: React.ReactNode; icon?: string; shortcut?: string; danger?: boolean; disabled?: boolean; onSelect?: () => void }>;\ntrigger?: React.ReactElement;\nopen?: boolean;\ndefaultOpen?: boolean;\nonOpenChange?: (open: boolean) => void;\nalign?: 'start' | 'end';\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Menubar",
+  "slug": "menubar",
+  "group": "Navigation",
+  "height": 260,
+  "description": "Desktop-app style menu bar (File, Edit, View) with dropdown menus.",
+  "guidelines": "- Use in editor-like web apps; mirror commands in the CommandPalette.",
+  "props": "menus: Array<{ label: string; items: MenuProps['items'] }>;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "MessageActions",
+  "slug": "message-actions",
+  "group": "Agentic",
+  "height": 70,
+  "description": "Copy, thumbs up/down and regenerate under an assistant reply.",
+  "guidelines": "- Show on hover on desktop, always on touch.",
+  "props": "text?: string;\nonFeedback?: (v: 'up' | 'down') => void;\nonRetry?: () => void;"
+ },
+ {
+  "name": "Modal",
+  "slug": "modal",
+  "group": "Overlays",
+  "height": 460,
+  "description": "Dialog for focused tasks: header, scrollable body, footer. Traps focus; Esc and scrim close it.",
+  "guidelines": "- Sizes sm 400, md 520, lg 720. Title says the task (\"Invite people\").\n- Footer: secondary left of primary; primary is the only filled button.\n- Pass `contained` to render inside a positioned parent (docs, previews).",
+  "props": "open: boolean;\nonClose?: () => void;\ntitle: React.ReactNode;\ndescription?: React.ReactNode;\nfooter?: React.ReactNode;\nsize?: 'sm' | 'md' | 'lg';\ndismissible?: boolean;\ncontained?: boolean;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ModelPicker",
+  "slug": "model-picker",
+  "group": "Agentic",
+  "height": 240,
+  "description": "Compact select for choosing a model or agent.",
+  "guidelines": "- Show the model's short name; put details in option labels.",
+  "props": "options: Array<string | { value: string; label: React.ReactNode }>;\nvalue?: string;\ndefaultValue?: string;\nonChange?: (value: string) => void;\nwidth?: number;\nclassName?: string;"
+ },
+ {
+  "name": "MultiSelect",
+  "slug": "multi-select",
+  "group": "Forms",
+  "height": 340,
+  "description": "Select preset with multiple=true, search and clear: chips in the trigger, checkboxes in the list.",
+  "guidelines": "- Shows up to `maxChips` chips, then +N.",
+  "props": "options: Array<string | SelectOption>;\nvalue?: string[];\ndefaultValue?: string[];\nonChange?: (value: string[]) => void;\nlabel?: string;\nplaceholder?: string;\nmaxChips?: number;\nrequired?: boolean;\ndefaultOpen?: boolean;"
+ },
+ {
+  "name": "NumberInput",
+  "slug": "number-input",
+  "group": "Forms",
+  "height": 140,
+  "description": "Numeric field with design +/− buttons, arrow-key stepping, min/max clamp, prefix/suffix.",
+  "guidelines": "- Use for exact numbers; for approximate use Slider, for small counts Stepper.",
+  "props": "value?: number | string;\ndefaultValue?: number | string;\nonChange?: (value: number | string) => void;\nmin?: number;\nmax?: number;\nstep?: number;\nlabel?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nplaceholder?: string;\nprefix?: string | React.ReactNode; // inline text/icon name/node before the value, e.g. '$' or 'https://'\nsuffix?: string | React.ReactNode; // inline after the value, e.g. 'kg' or '.com'\nsize?: 'sm' | 'md' | 'lg';\ndisabled?: boolean;\nid?: string;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Pagination",
+  "slug": "pagination",
+  "group": "Navigation",
+  "height": 70,
+  "description": "Page buttons with prev/next and ellipses.",
+  "guidelines": "- Pair with \"Showing 1–20 of 340\" text in table footers.",
+  "props": "pageCount: number;\npage?: number;\ndefaultPage?: number;\nonChange?: (page: number) => void;\nclassName?: string;"
+ },
+ {
+  "name": "PasswordField",
+  "slug": "password-field",
+  "group": "Forms",
+  "height": 150,
+  "description": "TextField preset for passwords: lock icon, show/hide toggle, optional strength meter.",
+  "guidelines": "- Use `autoComplete=\"new-password\"` with `showStrength` on sign-up; `current-password` on sign-in.",
+  "props": "label?: string;\nshowStrength?: boolean;\nrevealable?: boolean;\nerror?: React.ReactNode;\nhint?: React.ReactNode;\nrequired?: boolean;\nsize?: 'sm' | 'md' | 'lg';"
+ },
+ {
+  "name": "PhoneInput",
+  "slug": "phone-input",
+  "group": "Forms",
+  "height": 340,
+  "description": "Phone number with a searchable country-code dropdown (search by country or +code) and a tel input.",
+  "guidelines": "- Default country is India (+91); set `defaultCountry`. Store `country` and the national number separately; format to E.164 on the server.\n- Pass your own `countries` list as [ISO, name, dial] triples.",
+  "props": "value?: string;\ndefaultValue?: string;\nonChange?: (number: string) => void;\ncountry?: string;\ndefaultCountry?: string;\nonCountryChange?: (iso: string) => void;\ncountries?: Array<[string, string, string]>;\nlabel?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\nplaceholder?: string;\nsize?: 'sm' | 'md';\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Popover",
+  "slug": "popover",
+  "group": "Overlays",
+  "height": 260,
+  "description": "Floating panel anchored to a trigger for rich, interactive content.",
+  "guidelines": "- Closes on outside click and Esc. Keep it under ~320px wide.",
+  "props": "trigger: React.ReactElement;\nopen?: boolean;\ndefaultOpen?: boolean;\nonOpenChange?: (open: boolean) => void;\nalign?: 'start' | 'end';\nwidth?: number;\nlabel?: string;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Progress",
+  "slug": "progress",
+  "group": "Adjust",
+  "height": 100,
+  "description": "Linear progress, determinate or indeterminate (omit `value`).",
+  "guidelines": "- Show what is happening in `label` (\"Uploading 3 files\"). Use indeterminate only when duration is unknown.",
+  "props": "value?: number | null;\nlabel?: string;\nshowValue?: boolean;\nclassName?: string;"
+ },
+ {
+  "name": "ProgressRing",
+  "slug": "progress-ring",
+  "group": "Adjust",
+  "height": 80,
+  "description": "Circular progress for compact spaces.",
+  "guidelines": "- Pair with text when the number matters.",
+  "props": "value: number;\nsize?: number;\nstrokeWidth?: number;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "PromptInput",
+  "slug": "prompt-input",
+  "group": "Agentic",
+  "height": 170,
+  "description": "Auto-growing composer: Enter sends, Shift+Enter new line, attach, tools, model slot, send/stop.",
+  "guidelines": "- While the agent runs set `busy` (send becomes Stop).\n- Put AttachmentChips in `attachments`, a ModelPicker in `model`, tool toggles in `tools`.",
+  "props": "value?: string;\ndefaultValue?: string;\nonChange?: (value: string) => void;\nonSubmit?: (value: string) => void;\nonStop?: () => void;\nonAttach?: () => void;\nbusy?: boolean;\nplaceholder?: string;\nattachments?: React.ReactNode;\ntools?: React.ReactNode;\nmodel?: React.ReactNode;\nmaxHeight?: number;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Radio",
+  "slug": "radio",
+  "group": "Selection",
+  "height": 70,
+  "description": "Single radio input. Prefer RadioGroup.",
+  "guidelines": "- Use only when composing a custom radio layout.",
+  "props": "name?: string;\nvalue?: string;\nchecked?: boolean;\ndefaultChecked?: boolean;\ndisabled?: boolean;\nonChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "RadioGroup",
+  "slug": "radio-group",
+  "group": "Selection",
+  "height": 170,
+  "description": "Single choice from a short list, as a fieldset of radios; supports required, hint and error.",
+  "guidelines": "- 2–5 options. More than 5: use Select. Stack vertically unless options are very short (`inline`).\n- With useForm: `{...f.field('plan', 'value')}`.",
+  "props": "options: Array<string | { value: string; label: React.ReactNode; disabled?: boolean }>;\nvalue?: string;\ndefaultValue?: string;\nonChange?: (value: string) => void;\nlabel?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\noptional?: boolean;\nname?: string;\ninline?: boolean;\nclassName?: string;"
+ },
+ {
+  "name": "Rating",
+  "slug": "rating",
+  "group": "Selection",
+  "height": 80,
+  "description": "Star rating input or read-only display.",
+  "guidelines": "- `readOnly` for display; `showValue` shows the number.",
+  "props": "value?: number;\ndefaultValue?: number;\nonChange?: (v: number) => void;\nmax?: number;\nreadOnly?: boolean;\nclearable?: boolean;\nshowValue?: boolean;\nsize?: number;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Reasoning",
+  "slug": "reasoning",
+  "group": "Agentic",
+  "height": 160,
+  "description": "Collapsible “Thinking…” / “Thought for 8s” disclosure for model reasoning.",
+  "guidelines": "- Collapsed by default; never block the answer behind it.",
+  "props": "thinking?: boolean;\nduration?: string;\nlabel?: string;\ndefaultOpen?: boolean;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ScrollArea",
+  "slug": "scroll-area",
+  "group": "Layout",
+  "height": 170,
+  "description": "Scrollable region with thin themed scrollbar, keyboard focusable.",
+  "guidelines": "- Give it a `label` for screen readers.",
+  "props": "maxHeight?: number | string;\nlabel?: string;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "SearchField",
+  "slug": "search-field",
+  "group": "Forms",
+  "height": 120,
+  "description": "Pill search input that can hold search tags (tokens); Enter turns the text into a tag, Backspace removes the last one.",
+  "guidelines": "- Pass `tags` + `onTagsChange` to enable search tags; `onSearch(query, tags)` fires as the user types.\n- Use tags for scoped search (status:active, owner:me).",
+  "props": "tags?: Array<string | { label: string }>;\nonTagsChange?: (tags: any[]) => void;\nonSearch?: (query: string, tags: any[]) => void;\nonClear?: () => void;\ntagOnEnter?: boolean;\nsize?: 'sm' | 'md';"
+ },
+ {
+  "name": "SegmentedControl",
+  "slug": "segmented-control",
+  "group": "Selection",
+  "height": 90,
+  "description": "Pill-shaped switcher between 2–5 views or modes.",
+  "guidelines": "- Switches views of the same content (Day/Week/Month, Grid/List). For navigation between pages use Tabs.",
+  "props": "options: Array<string | { value: string; label: React.ReactNode; icon?: string }>;\nvalue?: string;\ndefaultValue?: string;\nonChange?: (value: string) => void;\nlabel?: string;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Select",
+  "slug": "select",
+  "group": "Forms",
+  "height": 360,
+  "description": "Design dropdown (no native select): single or multiple, optional search box, groups, icons, descriptions, clearable, keyboard support.",
+  "guidelines": "- `searchable` adds a search box at the top of the list; turn it on for 8+ options.\n- `multiple` shows chips and a Clear/Done footer (or use MultiSelect).\n- Options may carry `group`, `icon`, `description`, `meta`, `disabled`.\n- Fewer than 5 options and space to show them: RadioGroup or SegmentedControl.",
+  "props": "options: Array<string | SelectOption>;\nvalue?: string | string[];\ndefaultValue?: string | string[];\nonChange?: (value: any) => void;\nmultiple?: boolean;\nsearchable?: boolean;\nsearchPlaceholder?: string;\nonSearch?: (q: string) => void;\nloading?: boolean;\nclearable?: boolean;\nlabel?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\nplaceholder?: string;\nicon?: string;\nsize?: 'sm' | 'md';\nwidth?: number | string;\nmenuWidth?: number;\nmaxHeight?: number;\nmaxChips?: number;\nemptyText?: string;\ndefaultOpen?: boolean;\ndisabled?: boolean;\nariaLabel?: string; // name when there is no visible label\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Sidebar",
+  "slug": "sidebar",
+  "group": "Navigation",
+  "height": 330,
+  "description": "App navigation column with sections, counts and colored team dots.",
+  "guidelines": "- 240–280 wide. Collapse to icons or a drawer below 960px.",
+  "props": "header?: React.ReactNode;\nitems?: SidebarItem[];\nsections?: Array<{ title?: string; items: SidebarItem[] }>;\nglass?: boolean;\nlabel?: string;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "Skeleton",
+  "slug": "skeleton",
+  "group": "Feedback",
+  "height": 100,
+  "description": "Shimmering placeholder that matches the layout it replaces.",
+  "guidelines": "- Match real sizes so content doesn't jump. Mark the region aria-busy.",
+  "props": "width?: number | string;\nheight?: number | string;\ncircle?: boolean;\nradius?: number | string;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Slider",
+  "slug": "slider",
+  "group": "Adjust",
+  "height": 120,
+  "description": "Custom slider (no native range): pointer drag, keyboard (arrows, Page, Home/End), single value or range, value tooltip.",
+  "guidelines": "- Pass an array value for a range: `defaultValue={[20, 80]}`.\n- `showValue` shows a tooltip on the thumb; `format` formats it.",
+  "props": "value?: number | [number, number];\ndefaultValue?: number | [number, number];\nonChange?: (value: any) => void;\nmin?: number;\nmax?: number;\nstep?: number;\nlabel?: string;\nshowValue?: boolean;\nformat?: (v: number) => string;\niconStart?: string;\niconEnd?: string;\ndisabled?: boolean;\nclassName?: string;"
+ },
+ {
+  "name": "SourceList",
+  "slug": "source-list",
+  "group": "Agentic",
+  "height": 90,
+  "description": "Numbered source pills for grounded answers; pair with inline Citation markers.",
+  "guidelines": "- Number sources in order of first citation.",
+  "props": "sources: Array<{ title: string; href?: string; domain?: string }>;\nclassName?: string;"
+ },
+ {
+  "name": "Sparkline",
+  "slug": "sparkline",
+  "group": "Charts",
+  "height": 80,
+  "description": "Tiny inline trend line for tables and stat tiles.",
+  "guidelines": "- No axes; pair with the current value as text.",
+  "props": "data: number[];\nwidth?: number;\nheight?: number;\ncolor?: string;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Spinner",
+  "slug": "spinner",
+  "group": "Adjust",
+  "height": 70,
+  "description": "Indeterminate loading spinner.",
+  "guidelines": "- Prefer Skeleton for content that has a known layout.",
+  "props": "size?: number;\nlabel?: string;\ncolor?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Stack",
+  "slug": "stack",
+  "group": "Layout",
+  "height": 90,
+  "description": "Flex stack with token gaps (gap={4} = 16px).",
+  "guidelines": "- `direction=\"row\"` for horizontal; `wrap` for toolbars.",
+  "props": "direction?: 'column' | 'row';\ngap?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 14 | 16 | string;\nalign?: React.CSSProperties['alignItems'];\njustify?: React.CSSProperties['justifyContent'];\nwrap?: boolean;\nas?: keyof JSX.IntrinsicElements;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "StatTile",
+  "slug": "stat-tile",
+  "group": "Display",
+  "height": 130,
+  "description": "KPI tile: label, big tabular value, delta badge with arrow, footnote.",
+  "guidelines": "- One metric per tile. Delta pairs an arrow with color. Set `good={false}` when up is bad (churn).",
+  "props": "label: React.ReactNode;\nvalue: React.ReactNode;\ndelta?: string;\ntrend?: 'up' | 'down';\ngood?: boolean;\nfootnote?: React.ReactNode;\nclassName?: string;"
+ },
+ {
+  "name": "Stepper",
+  "slug": "stepper",
+  "group": "Adjust",
+  "height": 80,
+  "description": "Minus/plus control for small integer adjustments.",
+  "guidelines": "- Quantities, guests, counts. `showValue` renders the number between the buttons.",
+  "props": "value?: number;\ndefaultValue?: number;\nonChange?: (value: number) => void;\nmin?: number;\nmax?: number;\nstep?: number;\nshowValue?: boolean;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Steps",
+  "slug": "steps",
+  "group": "Navigation",
+  "height": 80,
+  "description": "Progress through a multi-step flow (done, current, upcoming).",
+  "guidelines": "- 3–5 steps with short nouns.",
+  "props": "steps: React.ReactNode[];\ncurrent?: number;\nclassName?: string;"
+ },
+ {
+  "name": "SuggestionChips",
+  "slug": "suggestion-chips",
+  "group": "Agentic",
+  "height": 90,
+  "description": "Starter prompts shown before the first message.",
+  "guidelines": "- 3–4 concrete, task-shaped suggestions.",
+  "props": "items: Array<string | { label: string; icon?: string }>;\nonSelect?: (label: string) => void;\nclassName?: string;"
+ },
+ {
+  "name": "Switch",
+  "slug": "switch",
+  "group": "Selection",
+  "height": 150,
+  "description": "On/off switch for settings that apply immediately; supports required, hint and error.",
+  "guidelines": "- Use for instant settings; use a Checkbox inside forms that are submitted.\n- Give it a `label`; `showLabel` renders the label beside it.\n- `error` shows a message under it and sets aria-invalid; with useForm use `{...f.field(name, 'checked')}`.",
+  "props": "checked?: boolean;\ndefaultChecked?: boolean;\nonChange?: (checked: boolean) => void;\nonBlur?: () => void;\nlabel?: string;\nshowLabel?: boolean;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\nname?: string;\ndisabled?: boolean;\nid?: string;\nclassName?: string;"
+ },
+ {
+  "name": "TabBar",
+  "slug": "tab-bar",
+  "group": "Navigation",
+  "height": 120,
+  "description": "Floating glass tab bar for phone layouts.",
+  "guidelines": "- 3–5 destinations. Float 16px above the bottom safe area.",
+  "props": "items: Array<{ value: string; label: string; icon: string }>;\nvalue?: string;\ndefaultValue?: string;\nonChange?: (value: string) => void;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "Table",
+  "slug": "table",
+  "group": "Data",
+  "height": 420,
+  "description": "Data table: toolbar slot, sortable columns, row selection, custom cells, empty state, footer.",
+  "guidelines": "- Rows 56 (`density=\"compact\"` 40). Right-align numbers (`align: 'right'`).\n- Put search, filter chips and bulk actions in `toolbar`; put Pagination in `footer`.\n- Wide tables scroll horizontally inside the frame.",
+  "props": "columns: Array<{ key: string; header: React.ReactNode; render?: (row: any) => React.ReactNode; sortable?: boolean; sortValue?: (row: any) => any; width?: number | string; align?: 'left' | 'right' | 'center' }>;\nrows: any[];\nrowKey?: string;\nselectable?: boolean;\nselected?: any[];\nonSelectionChange?: (ids: any[]) => void;\nonRowClick?: (row: any) => void;\ndefaultSort?: { key: string; dir: 'asc' | 'desc' } | null;\ndensity?: 'default' | 'compact';\ntoolbar?: React.ReactNode;\nfooter?: React.ReactNode;\nempty?: React.ReactNode;\ncaption?: string;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Tabs",
+  "slug": "tabs",
+  "group": "Navigation",
+  "height": 160,
+  "description": "Underline or pill tabs with keyboard arrows; optional panels via `content`.",
+  "guidelines": "- Underline for page sections; pill for compact switching inside a card.",
+  "props": "tabs: Array<string | { value: string; label: React.ReactNode; icon?: string; count?: number; content?: React.ReactNode }>;\nvalue?: string;\ndefaultValue?: string;\nonChange?: (value: string) => void;\nvariant?: 'underline' | 'pill';\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "TagInput",
+  "slug": "tag-input",
+  "group": "Forms",
+  "height": 300,
+  "description": "Multi-value input: type and press Enter or comma to add tags, Backspace to remove; optional suggestions, max and allowCustom.",
+  "guidelines": "- Use for keywords, emails, skills. With `suggestions`, matching options appear as you type.\n- `allowCustom={false}` restricts to suggestions; `max` caps the count.",
+  "props": "value?: string[];\ndefaultValue?: string[];\nonChange?: (tags: string[]) => void;\nsuggestions?: Array<string | SelectOption>;\nallowCustom?: boolean;\nmax?: number;\nlimit?: number;\nlabel?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\nplaceholder?: string;\nicon?: string;\nsize?: 'sm' | 'md';\ndefaultOpen?: boolean;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Text",
+  "slug": "text",
+  "group": "Layout",
+  "height": 100,
+  "description": "Paragraph/inline text with type-ramp size and tone (secondary, accent, danger, success).",
+  "guidelines": "- Never color text with fruit or chart colors; use tones.",
+  "props": "size?: 'body' | 'callout' | 'subhead' | 'footnote' | 'caption-1' | 'caption-2' | 'headline';\ntone?: 'default' | 'secondary' | 'accent' | 'danger' | 'success';\nweight?: number;\nas?: keyof JSX.IntrinsicElements;\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "TextField",
+  "slug": "text-field",
+  "group": "Forms",
+  "height": 420,
+  "description": "Labelled input with prefix/suffix, attached add-ons, password reveal, strength meter, clear button, sizes and validation states.",
+  "guidelines": "- Always a visible `label`. Placeholder is an example, never the label.\n- `prefix`/`suffix` for units and symbols ($, kg, .com); `prefixAddon`/`suffixAddon` for attached boxes (https://, USD).\n- `type=\"password\"` adds a show/hide button automatically (`revealable={false}` to remove); `showStrength` adds a 4-step meter.\n- `error` replaces the hint and says how to fix it. `required` adds the asterisk and aria-required.\n- Sizes: sm 36 (desktop-dense only), md 44 (default), lg 52.",
+  "props": "label?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\noptional?: boolean;\nicon?: string;\nprefix?: string | React.ReactNode; // inline text/icon name/node before the value, e.g. '$' or 'https://'\nsuffix?: string | React.ReactNode; // inline after the value, e.g. 'kg' or '.com'\nprefixAddon?: React.ReactNode; // attached box on the left, e.g. 'https://'\nsuffixAddon?: React.ReactNode; // attached box on the right, e.g. 'USD'\ntrailing?: React.ReactNode;\nclearable?: boolean;\nrevealable?: boolean;\nshowStrength?: boolean;\nonValueChange?: (value: string) => void;\nsize?: 'sm' | 'md' | 'lg';\npill?: boolean;"
+ },
+ {
+  "name": "Textarea",
+  "slug": "textarea",
+  "group": "Forms",
+  "height": 170,
+  "description": "Multi-line input with sizes, required/optional, error and character count.",
+  "guidelines": "- Set `maxLength` + `showCount` for limited fields. Sizes sm and md.",
+  "props": "label?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nrequired?: boolean;\noptional?: boolean;\nmaxLength?: number;\nshowCount?: boolean;\nrows?: number;\nsize?: 'sm' | 'md';"
+ },
+ {
+  "name": "ThemeProvider",
+  "slug": "theme-provider",
+  "group": "Foundations",
+  "height": 120,
+  "description": "Sets `data-theme` on <html> (light, dark or system) and wraps the app in the .fd-root base.",
+  "guidelines": "- Mount once at the app root. `theme=\"system\"` follows the OS and updates live.\n- Use `useTheme()` to read/toggle the theme from a settings control.\n- Without React: set `<html data-theme=\"dark\">` yourself; tokens.css also honours prefers-color-scheme when no attribute is set.",
+  "props": "theme?: 'light' | 'dark' | 'system';\nclassName?: string;\nstyle?: React.CSSProperties;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "TimePicker",
+  "slug": "time-picker",
+  "group": "Forms",
+  "height": 330,
+  "description": "Time slot dropdown built on Select (searchable), 12h or 24h, configurable step and hours.",
+  "guidelines": "- Type to jump (\"9:3\").",
+  "props": "value?: string; // 'HH:mm'\ndefaultValue?: string;\nonChange?: (value: string) => void;\nstep?: number; // minutes\nstartHour?: number;\nendHour?: number;\nuse24h?: boolean;\nsearchable?: boolean;\nlabel?: string;\nhint?: React.ReactNode;\nerror?: React.ReactNode;\nplaceholder?: string;\nwidth?: number | string;\nclassName?: string;\nstyle?: React.CSSProperties;"
+ },
+ {
+  "name": "Timeline",
+  "slug": "timeline",
+  "group": "Content",
+  "height": 200,
+  "description": "Vertical list of events or steps with status dots.",
+  "guidelines": "- Status: done, running, pending, error.",
+  "props": "items: Array<{ title: React.ReactNode; description?: React.ReactNode; time?: string; status?: 'done' | 'running' | 'pending' | 'error' }>;\nclassName?: string;"
+ },
+ {
+  "name": "Toast",
+  "slug": "toast",
+  "group": "Feedback",
+  "height": 220,
+  "description": "Transient confirmation with optional action (Undo) and dismiss. Use via Toaster + toast().",
+  "guidelines": "- Mount `<Toaster />` once; call `toast({ title, description, tone, action })` anywhere.\n- Auto-dismiss after 5s; danger toasts stay until dismissed.\n- Confirm what happened in past tense: \"Project created\".",
+  "props": "title: React.ReactNode;\ndescription?: React.ReactNode;\ntone?: 'success' | 'danger' | 'warning' | 'neutral' | 'info';\nicon?: string;\naction?: { label: string; onClick: () => void };\nonDismiss?: () => void;\nclassName?: string;"
+ },
+ {
+  "name": "Toaster",
+  "slug": "toaster",
+  "group": "Feedback",
+  "height": 120,
+  "description": "Toast region (bottom-right). Pair with the `toast()` function.",
+  "guidelines": "- Mount once near the root. `static` renders inline (docs).",
+  "props": "max?: number;\nstatic?: boolean;\nitems?: ToastProps[];\nclassName?: string;"
+ },
+ {
+  "name": "Toggle",
+  "slug": "toggle",
+  "group": "Actions",
+  "height": 80,
+  "description": "Two-state button (bold, mute, pin).",
+  "guidelines": "- Icon-only toggles need `label`.",
+  "props": "pressed?: boolean;\ndefaultPressed?: boolean;\nonPressedChange?: (pressed: boolean) => void;\nicon?: string;\nlabel?: string;\nsize?: 'sm' | 'md';\ndisabled?: boolean;\nclassName?: string;\nchildren?: React.ReactNode;"
+ },
+ {
+  "name": "ToggleGroup",
+  "slug": "toggle-group",
+  "group": "Actions",
+  "height": 80,
+  "description": "Row of toggles; single or multiple selection (text alignment, view mode, formatting).",
+  "guidelines": "- Use SegmentedControl for labelled view switching; ToggleGroup for icon tool sets.",
+  "props": "items: Array<{ value: string; icon?: string; text?: React.ReactNode; label?: string; disabled?: boolean }>;\ntype?: 'single' | 'multiple';\nvalue?: string | string[];\ndefaultValue?: string | string[];\nonChange?: (value: any) => void;\nallowEmpty?: boolean;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "TokenMeter",
+  "slug": "token-meter",
+  "group": "Agentic",
+  "height": 80,
+  "description": "Context/usage meter that turns orange above 70% and red above 90%.",
+  "guidelines": "- Show near the prompt or in the conversation header.",
+  "props": "used: number;\nlimit: number;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "ToolCall",
+  "slug": "tool-call",
+  "group": "Agentic",
+  "height": 240,
+  "description": "Collapsible card for one tool/function call: name, summary, status, duration, input and output.",
+  "guidelines": "- Collapsed by default; expand on error. Status: running, done, error, pending, cancelled.\n- Show the human summary (\"Searched 12 files\") next to the raw tool name.",
+  "props": "name: string;\nsummary?: React.ReactNode;\nstatus?: 'running' | 'done' | 'error' | 'pending' | 'cancelled';\nicon?: string;\nduration?: string;\ninput?: any;\noutput?: any;\ndefaultOpen?: boolean;\nclassName?: string;"
+ },
+ {
+  "name": "Tooltip",
+  "slug": "tooltip",
+  "group": "Overlays",
+  "height": 110,
+  "description": "Short inverted text hint on hover/focus. Never interactive.",
+  "guidelines": "- Use for icon-button names and shortcuts. Rich content: Popover.",
+  "props": "content: React.ReactNode;\nshortcut?: string;\nplacement?: 'top' | 'bottom';\nopen?: boolean;\nchildren: React.ReactNode;"
+ },
+ {
+  "name": "TreeView",
+  "slug": "tree-view",
+  "group": "Data",
+  "height": 260,
+  "description": "Hierarchical list (files, folders, categories) with expand/collapse and selection; arrow keys open and close.",
+  "guidelines": "- Keep depth ≤ 4; show counts in `meta`.",
+  "props": "items: TreeNode[];\nexpanded?: string[];\ndefaultExpanded?: string[];\nonExpandedChange?: (ids: string[]) => void;\nselected?: string;\ndefaultSelected?: string;\nonSelect?: (id: string) => void;\nlabel?: string;\nclassName?: string;"
+ },
+ {
+  "name": "TypingIndicator",
+  "slug": "typing-indicator",
+  "group": "Agentic",
+  "height": 70,
+  "description": "Three pulsing dots while the assistant prepares a reply.",
+  "guidelines": "- Replace with streamed text as soon as the first token arrives.",
+  "props": "label?: string;\nclassName?: string;"
+ }
+]

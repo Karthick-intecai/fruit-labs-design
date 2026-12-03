@@ -1,0 +1,33 @@
+# Changelog
+
+Versions follow semantic versioning. Before 1.0, a minor version (0.x) may contain breaking changes and a patch version only fixes and additions.
+
+## 0.4.0 (not yet published)
+
+- Source is now TypeScript; types are generated from it. The shadcn registry ships `.ts` files.
+- `LocaleProvider` for translations, locale formats and right-to-left layout.
+- `npx @fruit-labs/design init` sets up a project.
+- Page templates, theme builder, props tables and more examples.
+- Interaction, accessibility and screenshot tests.
+- Fixed: `Calendar` opens on the month of `defaultValue`.
+- Berry Trio logo.
+- Packaged as `@fruit-labs/design`, with a shadcn registry, MCP server and docs site.
+- Mobile token files for Flutter and React Native.
+
+## 0.3.1
+
+- Checkbox, Switch and RadioGroup show errors and hints; `useForm` treats `false` as empty for `required`.
+- Previews fit a 375px screen.
+
+## 0.3.0
+
+- Forms recipe, many new inputs, layout, chart and overlay components.
+- Removed `NativeSelect`; use `Select`.
+
+## 0.2.0
+
+- Default font changed from Inter to DM Sans.
+
+## 0.1.0
+
+- First release: tokens and 80 components, including agent UI.

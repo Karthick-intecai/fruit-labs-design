@@ -1,0 +1,34 @@
+import type { Metadata } from 'next';
+import { Code } from '@/components/Code';
+import { RtlDemo } from '@/components/RtlDemo';
+
+export const metadata: Metadata = { title: 'Languages and right-to-left' };
+
+export default function I18n() {
+  return (
+    <>
+      <h1>Languages and right-to-left</h1>
+      <p className="lead">Translate the built-in text, format dates and numbers for a locale, and mirror the layout.</p>
+      <RtlDemo />
+      <h2>Use it</h2>
+      <Code>{`import { LocaleProvider } from '@fruit-labs/design';
+
+<LocaleProvider
+  locale="ar"
+  dir="rtl"
+  messages={{ 'Next page': 'الصفحة التالية', 'Remove {name}': 'إزالة {name}' }}
+>
+  <App />
+</LocaleProvider>`}</Code>
+      <h2>How it works</h2>
+      <ul>
+        <li>The key of each message is the English text the component shows. Untranslated keys stay English.</li>
+        <li><code>{'{name}'}</code> and <code>{'{n}'}</code> are replaced with values.</li>
+        <li>Text you pass as props, such as labels and options, is yours to translate.</li>
+        <li><code>locale</code> sets month names, weekdays, dates and number formats. Calendar weeks start on Monday.</li>
+        <li>Layout follows <code>dir</code>. Charts, code and one-time codes stay left-to-right.</li>
+        <li>No translations are bundled.</li>
+      </ul>
+    </>
+  );
+}

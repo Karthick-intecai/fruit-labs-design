@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+dist
+.DS_Store
+.env*
+.wrangler
+*.tsbuildinfo
+packages/react/test/.tmp-*
+test-results/
+playwright-report/

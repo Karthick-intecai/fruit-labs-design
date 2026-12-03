@@ -1,0 +1,26 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "generate": "node scripts/props.mjs && node scripts/generate.mjs",
+    "dev": "node scripts/props.mjs && node scripts/generate.mjs && next dev",
+    "build": "node scripts/props.mjs && node scripts/generate.mjs && next build",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@fruit-labs/design": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@12.25.1"
+}

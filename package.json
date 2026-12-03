@@ -1,0 +1,19 @@
+{
+  "name": "fruit-labs-design",
+  "private": true,
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "dev": "pnpm --filter @fruit-labs/design build && pnpm --filter web dev",
+    "build": "pnpm --filter @fruit-labs/design build && pnpm --filter web build",
+    "test": "pnpm -r test",
+    "preview": "pnpm build && wrangler dev",
+    "deploy": "pnpm build && wrangler deploy",
+    "test:e2e": "playwright test interaction a11y",
+    "test:visual": "playwright test visual"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "wrangler": "^4"
+  }
+}

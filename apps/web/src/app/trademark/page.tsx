@@ -1,0 +1,24 @@
+import type { Metadata } from 'next';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const metadata: Metadata = { title: 'Name and logo policy' };
+
+const inline = (s: string) =>
+  s.split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((p, i) =>
+    p.startsWith('`') ? <code key={i}>{p.slice(1, -1)}</code> : p.startsWith('**') ? <strong key={i}>{p.slice(2, -2)}</strong> : p,
+  );
+
+// Renders the repository's TRADEMARK.md, so the policy lives in one place.
+export default function Trademark() {
+  const blocks = readFileSync(join(process.cwd(), '../../TRADEMARK.md'), 'utf8').trim().split(/\n\n+/);
+  return (
+    <>
+      {blocks.map((b) => {
+        if (b.startsWith('# ')) return <h1 key={b}>{b.slice(2)}</h1>;
+        if (b.startsWith('- ')) return <ul key={b}>{b.split(/\n(?=- )/).map((l) => <li key={l}>{inline(l.slice(2))}</li>)}</ul>;
+        return <p key={b}>{inline(b)}</p>;
+      })}
+    </>
+  );
+}

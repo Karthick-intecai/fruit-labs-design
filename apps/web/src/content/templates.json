@@ -1,0 +1,38 @@
+[
+ {
+  "slug": "dashboard",
+  "title": "Dashboard",
+  "description": "Stats, chart and recent orders.",
+  "uses": "StatTile, BarChart, Table, Badge"
+ },
+ {
+  "slug": "ai-chat",
+  "title": "AI chat",
+  "description": "A conversation with reasoning, a tool call and a prompt box.",
+  "uses": "ChatMessage, Reasoning, ToolCall, PromptInput"
+ },
+ {
+  "slug": "sign-in",
+  "title": "Sign in",
+  "description": "Email and password form.",
+  "uses": "Card, TextField, PasswordField, Checkbox, Button"
+ },
+ {
+  "slug": "settings",
+  "title": "Settings",
+  "description": "Account rows and notification switches.",
+  "uses": "List, ListRow, Switch, Avatar"
+ },
+ {
+  "slug": "pricing",
+  "title": "Pricing",
+  "description": "Three plans side by side.",
+  "uses": "Card, Grid, Badge, Button"
+ },
+ {
+  "slug": "onboarding",
+  "title": "Onboarding",
+  "description": "A step in a setup flow.",
+  "uses": "Steps, Card, TextField, RadioGroup"
+ }
+]

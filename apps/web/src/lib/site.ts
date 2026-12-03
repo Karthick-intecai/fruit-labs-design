@@ -1,0 +1,27 @@
+import data from '@/content/components.json';
+
+export const SITE = 'https://design.fruitlabs.online';
+export const REPO = 'https://github.com/fruit-labs-org/fruit-labs-design';
+
+export type Component = {
+  name: string; slug: string; group: string; height: number;
+  description: string; guidelines: string; props: string;
+};
+export const components = data as Component[];
+
+const ORDER = ['Foundations', 'Layout', 'Actions', 'Selection', 'Adjust', 'Forms', 'Display', 'Data', 'Charts', 'Feedback', 'Overlays', 'Navigation', 'Content', 'Agentic'];
+export const groups = ORDER.map((group) => ({ group, items: components.filter((c) => c.group === group) })).filter((g) => g.items.length);
+
+export const docs = [
+  { href: '/docs/installation/', title: 'Installation' },
+  { href: '/docs/theming/', title: 'Theming' },
+  { href: '/docs/foundations/', title: 'Foundations' },
+  { href: '/docs/forms/', title: 'Forms' },
+  { href: '/docs/agents/', title: 'AI coding agents' },
+  { href: '/docs/mcp/', title: 'MCP server' },
+  { href: '/docs/i18n/', title: 'Languages and RTL' },
+  { href: '/templates/', title: 'Templates' },
+  { href: '/themes/', title: 'Theme builder' },
+  { href: '/changelog/', title: 'Changelog' },
+  { href: '/docs/mobile/', title: 'Flutter, Expo & React Native' },
+];

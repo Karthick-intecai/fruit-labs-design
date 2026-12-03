@@ -1,0 +1,51 @@
+'use client';
+import * as React from 'react';
+import { AppHeader, Avatar, IconButton, SearchField } from '@fruit-labs/design';
+
+export default function Demo() {
+  return (
+    <div
+      style={{
+        padding: 12,
+        background: 'var(--bg)',
+        borderRadius: 20,
+      }}
+    >
+      <AppHeader
+        brand="Orchard"
+        logo={
+          <span
+            style={{
+              width: 28,
+              height: 28,
+              borderRadius: 8,
+              background: 'var(--tile-blueberry)',
+            }}
+          />
+        }
+        links={[
+          {
+            label: 'Projects',
+            active: true,
+          },
+          {
+            label: 'Reports',
+          },
+          {
+            label: 'Team',
+          },
+        ]}
+      >
+        <SearchField
+          placeholder="Search…"
+          style={{
+            width: 220,
+            maxWidth: '100%',
+          }}
+        />
+        <IconButton icon="bell" label="Notifications" variant="plain" size="sm" />
+        <Avatar name="Ada Lovelace" size={32} />
+      </AppHeader>
+    </div>
+  );
+}

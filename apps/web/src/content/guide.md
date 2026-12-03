@@ -1,0 +1,51 @@
+# Fruit Design
+
+Calm, glassy, rounded React components and CSS, light and dark. MIT licensed.
+
+## Install (React 18+)
+
+```bash
+npm install @fruit-labs/design
+```
+
+```jsx
+import '@fruit-labs/design/tokens.css';
+import '@fruit-labs/design/styles.css';
+import { ThemeProvider, Button } from '@fruit-labs/design';
+```
+
+Or copy the source into your project with the shadcn CLI:
+
+```bash
+npx shadcn@latest add https://design.fruitlabs.online/r/all.json
+```
+
+## Rules for coding agents
+
+- Never hand-roll a button, field, select, table, modal, menu, toast or chat UI that Fruit Design already has.
+- Never use native select, date, time, range, colour or number inputs. Use Select, DatePicker, TimePicker, Slider, ColorPicker, NumberInput.
+- Colours, spacing, radii and shadows come only from the CSS variables in tokens.css. No raw hex.
+- Accent-coloured text uses --accent-ink, never --accent.
+- One filled (primary) Button per view. Destructive confirms use ConfirmDialog tone="danger".
+- Status always pairs colour with a word.
+- Glass (GlassPanel) only for things floating above content.
+- Icons come from <Icon name="…">. No emoji as icons.
+- Every screen must work in light and dark.
+
+## Choosing components
+
+Read the app's requirements, list each screen and what the user does on it, then search for a component for each need. Use the library's component whenever one exists.
+
+## Mobile (Flutter, Expo, React Native)
+
+No native components. Use the token files: https://design.fruitlabs.online/tokens/fruit_tokens.dart and https://design.fruitlabs.online/tokens/fruit-tokens.ts
+
+## Updates and bugs
+
+At the start of UI work, compare the installed version (`npm ls @fruit-labs/design`) with get_changelog or https://design.fruitlabs.online/api/version.json. If it is older, tell the user what changed and update after they agree, then build and check the screens. Copied (shadcn) source is not updated by npm: show the diff before overwriting local changes. If a component has a bug, check the changelog first; otherwise draft an issue for https://github.com/fruit-labs-org/fruit-labs-design/issues and file it only if the user agrees. Do not patch files in node_modules.
+
+## Setup, languages and templates
+
+- Quick setup: `npx @fruit-labs/design init` (installs, imports styles, adds agent rules and the MCP server).
+- Translations and right-to-left: wrap the app in `<LocaleProvider locale="ar" dir="rtl" messages={{ 'Next page': '...' }}>`. Keys are the built-in English strings.
+- Page templates: https://design.fruitlabs.online/templates/ (dashboard, ai-chat, sign-in, settings, pricing, onboarding). Theme builder: https://design.fruitlabs.online/themes/
