@@ -8,12 +8,14 @@ Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm pack
 - Nothing. v0.5.0 and MCP 0.2.0 released 2026-12-03: site, MCP, npm, tag and GitHub release done.
 
 ## Next steps
+- Publish 0.5.1 (init rule; bump versions first) and MCP 0.2.1 (tool text) with the next release.
 0. Not tested yet: real phone (touch date drag), Safari.
 1. Check visits appear in Cloudflare Web Analytics (token is in apps/web/src/app/layout.tsx).
 2. Try the homepage AI prompt in an empty project with a real agent.
 3. See CHECKLIST.md "After launch".
 
 ## Decisions
+- 2026-12-03: Agents update the library to the latest version without asking, then check the app, undo if broken, and report (user's choice). Project rules that pin or ask first win.
 - npm publish needs the user's own sign-in approval (agents cannot); new versions appear a few minutes later.
 - 2026-12-03: Commits have the user as sole author: no Co-Authored-By or AI attribution lines.
 - 2026-12-03: Site look: colour blocks lead, plus big berries and glass. Homepage is for non-technical people (copy prompt, paste, build).

@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning. Before 1.0, a minor version (0.x) may contain breaking changes and a patch version only fixes and additions.
 
+## 0.5.1 (not yet published)
+
+- `init` tells agents to keep the library on the latest version, check the app and report what changed.
+
 ## 0.5.0 (2026-12-03)
 
 - `Calendar` and `DatePicker` ranges: drag across days, see the range while you choose it, and click one day twice for a one-day range.

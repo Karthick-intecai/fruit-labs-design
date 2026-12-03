@@ -13,7 +13,7 @@ export const tools = [
   { name: 'get_component', description: 'Guidelines, props, example code and install command for one component.', inputSchema: schema({ name: str('Component name or slug, e.g. DatePicker') }, ['name']), annotations: readOnly },
   { name: 'get_tokens', description: 'Fruit Design colour, type, spacing and radius tokens as JSON.', inputSchema: schema(), annotations: readOnly },
   { name: 'get_custom_styles', description: 'How to change border radius, colours, fonts and shadows with CSS variables.', inputSchema: schema(), annotations: readOnly },
-  { name: 'get_changelog', description: 'Latest Fruit Design version and what changed. Compare with the installed version before updating.', inputSchema: schema(), annotations: readOnly },
+  { name: 'get_changelog', description: 'Latest Fruit Design version and what changed. Compare with the installed version at the start of UI work; get_guide has the update rules.', inputSchema: schema(), annotations: readOnly },
   { name: 'get_guide', description: 'How to install Fruit Design and the rules for using it.', inputSchema: schema(), annotations: readOnly },
 ];
 

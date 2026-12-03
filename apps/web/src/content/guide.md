@@ -5,7 +5,7 @@ Calm, glassy, rounded React components and CSS, light and dark. MIT licensed.
 ## Install (React 18+)
 
 ```bash
-npm install @fruit-labs/design
+npm install @fruit-labs/design@latest
 ```
 
 ```jsx
@@ -46,7 +46,7 @@ No native components. Use the token files: https://design.fruitlabs.online/token
 
 ## Updates and bugs
 
-At the start of UI work, compare the installed version (`npm ls @fruit-labs/design`) with get_changelog or https://design.fruitlabs.online/api/version.json. If it is older, tell the user what changed and update after they agree, then build and check the screens. Copied (shadcn) source is not updated by npm: show the diff before overwriting local changes. If a component has a bug, check the changelog first; otherwise draft an issue for https://github.com/fruit-labs-org/fruit-labs-design/issues and file it only if the user agrees. Do not patch files in node_modules.
+At the start of UI work, compare the installed version (`npm ls @fruit-labs/design`) with get_changelog or https://design.fruitlabs.online/api/version.json. If it is older, update to @latest with the project's package manager without asking, then build and check the screens. If something breaks and the changelog gives no simple fix, go back to the old version and tell the user. Always tell the user what changed. If the project's own rules say to ask first or pin a version, follow those instead. Copied (shadcn) source is not updated by npm: show the diff before overwriting local changes. If a component has a bug, check the changelog first; otherwise draft an issue for https://github.com/fruit-labs-org/fruit-labs-design/issues and file it only if the user agrees. Do not patch files in node_modules.
 
 ## Setup, languages and templates
 

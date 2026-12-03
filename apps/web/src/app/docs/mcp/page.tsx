@@ -41,7 +41,7 @@ export default function Mcp() {
       <ul>
         <li>Component docs are read from this site, so new releases appear without any change on your side.</li>
         <li>The remote server updates when the site is deployed. The local one uses <code>@latest</code> and updates when your agent restarts it.</li>
-        <li><code>get_changelog</code> tells your agent whether your installed library is behind. It asks before updating.</li>
+        <li><code>get_changelog</code> tells your agent whether your installed library is behind. It updates the library, checks your app, and tells you what changed. To be asked first, say so in your AGENTS.md.</li>
       </ul>
     </>
   );

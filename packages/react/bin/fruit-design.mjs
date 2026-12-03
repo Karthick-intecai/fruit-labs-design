@@ -60,7 +60,7 @@ const rules = `
 - Build UI with components from @fruit-labs/design and its CSS variables. Do not hand-build a component the library has.
 - Docs for agents: ${SITE}/llms-full.txt, or the "fruit-design" MCP server. Never invent props.
 - Check light, dark and a 375px width.
-- Before UI work, compare the installed version with ${SITE}/api/version.json and ask before updating.
+- Before UI work, compare the installed version with ${SITE}/api/version.json. If older, update to @latest, then build and check the screens. If something breaks, go back to the old version. Always tell the user what changed.
 `;
 const agents = has('AGENTS.md') ? read('AGENTS.md') : '';
 if (!agents.includes('## UI: Fruit Design')) write('AGENTS.md', agents + rules, 'Added agent rules');
