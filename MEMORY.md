@@ -5,13 +5,12 @@ _Last updated: 2026-12-03 by Claude_
 Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm packages, MCP.
 
 ## In progress
-- [ ] First release. Site deployed 2026-12-03 to https://design.fruitlabs.online (Fruit Labs Cloudflare account). npm publish waits for the user's 2FA in their own terminal.
+- Nothing. v0.4.0 released 2026-12-03: site and MCP live, both npm packages published, tag and GitHub release done.
 
 ## Next steps
-1. User runs in a terminal: `pnpm --filter @fruit-labs/design publish` and `pnpm --filter @fruit-labs/design-mcp publish`.
-2. Verify with `npm view`, run `npx @fruit-labs/design init` in an empty app, update the README status, tag v0.4.0, GitHub release.
-3. Set NEXT_PUBLIC_CF_ANALYTICS_TOKEN and redeploy (Cloudflare Web Analytics not enabled yet).
-4. Try the homepage AI prompt in an empty project with a real agent.
+1. Turn on Cloudflare Web Analytics (dashboard, or NEXT_PUBLIC_CF_ANALYTICS_TOKEN at build then `pnpm run deploy`; not both).
+2. Try the homepage AI prompt in an empty project with a real agent.
+3. See CHECKLIST.md "After launch".
 
 ## Decisions
 - 2026-12-03: MIT + TRADEMARK.md (open source; names protected). Copyright "Fruit Labs".
@@ -28,6 +27,7 @@ Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm pack
 - [x] 4 page templates  - [x] 5 theme builder  - [x] 6 `init` CLI  - [x] 7 RTL + i18n
 
 ## Log
+- 2026-12-03: Released v0.4.0 (npm uses staged publishing: placeholder showed for a few minutes).
 - 2026-12-03: v0.4.0 roadmap (tests, TS, props/examples, templates, themes, init, RTL/i18n) done; all tests pass. Not committed.
 - 2026-12-03: Added policy page, MCP-aware AI prompt, example screens, mobile tokens, changelog and get_changelog (v0.3.2). See CHECKLIST.md.
 - 2026-12-03: Redesigned homepage (hero, copy-paste AI prompt, bento), floating navbar/footer, 1280px width, unclipped previews, sample data in demos. Awaiting user review.

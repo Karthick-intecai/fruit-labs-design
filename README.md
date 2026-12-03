@@ -6,7 +6,7 @@ Calm, glassy, rounded React components and CSS for web apps, light and dark. 111
 
 **Docs:** https://design.fruitlabs.online
 
-> **Status:** version 0.4.0. The docs site, shadcn registry and remote MCP are live; the npm packages are being published.
+> **Status:** version 0.4.0, an early release. On npm as [`@fruit-labs/design`](https://www.npmjs.com/package/@fruit-labs/design) and [`@fruit-labs/design-mcp`](https://www.npmjs.com/package/@fruit-labs/design-mcp).
 
 ## Use it
 
