@@ -5,10 +5,9 @@ _Last updated: 2026-12-03 by Claude_
 Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm packages, MCP.
 
 ## In progress
-- Nothing. v0.5.0 and MCP 0.2.0 released 2026-12-03: site, MCP, npm, tag and GitHub release done.
+- Nothing. v0.5.1 and MCP 0.2.1 released 2026-12-03: site, MCP, npm, tag and GitHub release done.
 
 ## Next steps
-- 0.5.1 / MCP 0.2.1 are in main; after the user publishes to npm: deploy the site, tag v0.5.1, GitHub release.
 0. Not tested yet: real phone (touch date drag), Safari.
 1. Check visits appear in Cloudflare Web Analytics (token is in apps/web/src/app/layout.tsx).
 2. Try the homepage AI prompt in an empty project with a real agent.
