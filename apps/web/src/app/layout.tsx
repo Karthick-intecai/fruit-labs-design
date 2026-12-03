@@ -28,8 +28,9 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 // Set the theme before first paint so there is no flash.
 const themeScript = `try{var t=localStorage.getItem('fd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
-// Cloudflare Web Analytics (cookie-free). Off until the token is set at build time.
-const cfToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
+// Cloudflare Web Analytics (cookie-free). The token is public: it ships in every page.
+// Forks: set NEXT_PUBLIC_CF_ANALYTICS_TOKEN to your own, or to an empty string to turn it off.
+const cfToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ?? 'c61645cab58e4198b04ef363601a4feb';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -39,8 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Shell>{children}</Shell>
-        {cfToken && (
-          <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })} />
+        {cfToken && process.env.NODE_ENV === 'production' && (
+          <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })} />
         )}
       </body>
     </html>

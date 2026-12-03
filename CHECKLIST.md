@@ -17,7 +17,7 @@
 - [x] Commit, push, protect main
 - [x] npm account and scope; publish both packages
 - [x] Cloudflare deploy and domain
-- [ ] Cloudflare Web Analytics
+- [x] Cloudflare Web Analytics
 - [ ] After deploy: run the AI prompt in an empty project with Claude Code and one other agent
 - [ ] Compile fruit_tokens.dart in a Flutter project (not yet compiled)
 - [ ] Manual accessibility check with a screen reader (automated checks pass)

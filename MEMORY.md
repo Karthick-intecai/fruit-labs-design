@@ -8,7 +8,7 @@ Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm pack
 - Nothing. v0.4.0 released 2026-12-03: site and MCP live, both npm packages published, tag and GitHub release done.
 
 ## Next steps
-1. Turn on Cloudflare Web Analytics (dashboard, or NEXT_PUBLIC_CF_ANALYTICS_TOKEN at build then `pnpm run deploy`; not both).
+1. Check visits appear in Cloudflare Web Analytics (token is in apps/web/src/app/layout.tsx).
 2. Try the homepage AI prompt in an empty project with a real agent.
 3. See CHECKLIST.md "After launch".
 
