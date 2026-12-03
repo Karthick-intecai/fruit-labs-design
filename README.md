@@ -4,7 +4,9 @@
 
 Calm, glassy, rounded React components and CSS for web apps, light and dark. 111 components, including agent and chat UI.
 
-> **Status:** version 0.4.0, before first release. The npm packages and https://design.fruitlabs.online are not live yet.
+**Docs:** https://design.fruitlabs.online
+
+> **Status:** version 0.4.0. The docs site, shadcn registry and remote MCP are live; the npm packages are being published.
 
 ## Use it
 
