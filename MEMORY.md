@@ -6,7 +6,7 @@ Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm pack
 
 ## In progress
 - Nothing. Docs site redesign approved by the user 2026-12-03; see Log.
-- v0.4.0 released 2026-12-03: site and MCP live, both npm packages published, tag and GitHub release done.
+- v0.5.0 (MCP 0.2.0) is the release in progress 2026-12-03; check npm, the tag and the GitHub release exist. v0.4.0 released 2026-12-03: site and MCP live, both npm packages published, tag and GitHub release done.
 
 ## Next steps
 1. Check visits appear in Cloudflare Web Analytics (token is in apps/web/src/app/layout.tsx).
@@ -30,6 +30,7 @@ Launch Fruit Design: docs site on Cloudflare (design.fruitlabs.online), npm pack
 - [x] 4 page templates  - [x] 5 theme builder  - [x] 6 `init` CLI  - [x] 7 RTL + i18n
 
 ## Log
+- 2026-12-03: 0.5.0 / MCP 0.2.0: range drag in Calendar and DatePicker, all corners follow --radius-*, custom styles guide (apps/web/src/content/custom-styles.md feeds the page, MCP get_custom_styles and llms-full.txt).
 - 2026-12-03: Site redesign (PageHead, Toc, ViewTabs, CopyPrompt, ComponentList, Thumb). Keep heading styles scoped to direct children of main so they do not leak into previews.
 - 2026-12-03: SEO (canonicals, unique descriptions, titles, JSON-LD, npm keywords, GitHub topics). User still to add Search Console and Bing. npm keywords ship with the next publish.
 - 2026-12-03: Released v0.4.0 (npm uses staged publishing: placeholder showed for a few minutes).

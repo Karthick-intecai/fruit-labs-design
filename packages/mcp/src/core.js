@@ -1,5 +1,5 @@
 // Minimal MCP (JSON-RPC 2.0) for read-only docs tools. `load(path)` returns the parsed JSON the site publishes.
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const SITE = 'https://design.fruitlabs.online';
 
@@ -12,6 +12,7 @@ export const tools = [
   { name: 'search_components', description: 'Find Fruit Design components by name or purpose.', inputSchema: schema({ query: str('What you need, e.g. "date" or "chat input"') }, ['query']), annotations: readOnly },
   { name: 'get_component', description: 'Guidelines, props, example code and install command for one component.', inputSchema: schema({ name: str('Component name or slug, e.g. DatePicker') }, ['name']), annotations: readOnly },
   { name: 'get_tokens', description: 'Fruit Design colour, type, spacing and radius tokens as JSON.', inputSchema: schema(), annotations: readOnly },
+  { name: 'get_custom_styles', description: 'How to change border radius, colours, fonts and shadows with CSS variables.', inputSchema: schema(), annotations: readOnly },
   { name: 'get_changelog', description: 'Latest Fruit Design version and what changed. Compare with the installed version before updating.', inputSchema: schema(), annotations: readOnly },
   { name: 'get_guide', description: 'How to install Fruit Design and the rules for using it.', inputSchema: schema(), annotations: readOnly },
 ];
@@ -21,6 +22,7 @@ const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 
 async function call(name, args, load) {
   if (name === 'get_guide') return (await load('guide.json')).guide;
+  if (name === 'get_custom_styles') return (await load('custom-styles.json')).guide;
   if (name === 'get_changelog') {
     const { version, changelog } = await load('version.json');
     return `Latest version: ${version}\n\n${changelog}`;

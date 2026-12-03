@@ -19,6 +19,22 @@ import '@fruit-labs/design/styles.css';
 - Translations and right-to-left: `<LocaleProvider locale="ar" dir="rtl" messages={{ ... }}>`.
 - Without a bundler: `@fruit-labs/design/umd` (React from `window.React`).
 
+## Custom styles
+
+Override CSS variables after the Fruit Design styles:
+
+```css
+:root {
+  --radius-md: 8px;    /* fields */
+  --radius-lg: 12px;   /* cards, tables, calendars */
+  --radius-pill: 8px;  /* buttons, chips, calendar days */
+  --accent: #7A4DFF;
+  --accent-ink: #6236E0;
+}
+```
+
+Keep the unit on radius values (`0px`, not `0`). [Full guide](https://design.fruitlabs.online/docs/custom-styles/) · [Theme builder](https://design.fruitlabs.online/themes/)
+
 [Source and changelog](https://github.com/fruit-labs-org/fruit-labs-design). Code is MIT © Fruit Labs; the Fruit names and logo are not covered.
 
 Designed and developed by [Vishwanath](https://github.com/ms-vishwanath), open-source contributor.

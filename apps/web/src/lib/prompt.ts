@@ -4,7 +4,8 @@ export const PROMPT = `Set up the Fruit Design UI library in this project and us
 
 About the MCP server: "fruit-design" is a read-only server with the live docs of the library.
 Tools: get_guide (install and rules), list_components, search_components, get_component
-(props, guidelines, example), get_tokens, get_changelog (latest version and changes).
+(props, guidelines, example), get_tokens, get_custom_styles (border radius,
+colours, fonts), get_changelog (latest version and changes).
 URL: ${SITE}/mcp (HTTP). Local alternative: npx -y @fruit-labs/design-mcp@latest (stdio).
 
 1. Add that MCP server to the config of the agent you are (Claude Code:

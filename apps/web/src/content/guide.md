@@ -32,6 +32,10 @@ npx shadcn@latest add https://design.fruitlabs.online/r/all.json
 - Icons come from <Icon name="…">. No emoji as icons.
 - Every screen must work in light and dark.
 
+## Custom styles
+
+Change border radius, colours, fonts and shadows with CSS variables in your own stylesheet, loaded after the Fruit Design styles. Call get_custom_styles or read https://design.fruitlabs.online/docs/custom-styles/. Keep units on radius values (`0px`, not `0`).
+
 ## Choosing components
 
 Read the app's requirements, list each screen and what the user does on it, then search for a component for each need. Use the library's component whenever one exists.

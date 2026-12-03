@@ -18,6 +18,7 @@ export default function Theming() {
   --accent-ink: #6236E0;
   --accent-tint: rgba(122, 77, 255, 0.12);
 }`}</Code>
+      <p>For border radius, fonts and more, see <a href="/docs/custom-styles/">Custom styles</a>.</p>
       <h2>Tailwind CSS</h2>
       <Code>{`// tailwind.config.js
 export default {

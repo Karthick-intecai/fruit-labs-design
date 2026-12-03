@@ -30,7 +30,7 @@ main { min-width: 0; width: 100%; padding: 24px 0 40px clamp(16px, 3vw, 40px); }
 .preview { background: var(--surface); border: 1px solid var(--separator); border-radius: 22px; padding: 24px; position: relative; transform: translateZ(0); min-height: var(--h); min-width: 0; z-index: 0; }
 .preview:hover, .preview:focus-within { z-index: 2; }
 .codewrap { position: relative; margin: 12px 0; }
-.codewrap pre { margin: 0; padding: 16px; overflow: auto; max-height: 460px; background: var(--surface-2); border: 1px solid var(--separator); border-radius: 14px; font-size: 13px; line-height: 20px; }
+.codewrap pre { margin: 0; padding: 16px; overflow: auto; max-height: 460px; background: var(--surface); border: 1px solid var(--separator); border-radius: var(--radius-lg); font-size: 13px; line-height: 20px; }
 .codewrap > button { position: absolute; top: 8px; right: 8px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 #__next, section[id] { scroll-margin-top: var(--top); }
@@ -53,8 +53,9 @@ a.card:hover { box-shadow: var(--shadow-card); text-decoration: none; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
 .chips a { padding: 10px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--separator); color: var(--label); }
 .chips span { color: var(--label-2); margin-left: 4px; }
-.tablewrap { overflow-x: auto; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--separator); border-radius: var(--radius-lg); }
 table.doc { border-collapse: collapse; width: 100%; background: var(--surface); }
+table.doc tr:last-child td { border-bottom: 0 !important; }
 table.doc th, table.doc td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--separator); vertical-align: top; }
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .swatch { background: var(--surface); border: 1px solid var(--separator); border-radius: 14px; overflow: hidden; font-size: 12px; }
@@ -94,7 +95,7 @@ table.doc th, table.doc td { text-align: left; padding: 8px 12px; border-bottom:
 .pick[aria-pressed='true'] { outline: 3px solid var(--label); outline-offset: 2px; }
 .themed { color: var(--label); }
 .examples > p a { text-decoration: underline; }
-.plain { padding: 16px; overflow: auto; background: var(--surface-2); border: 1px solid var(--separator); border-radius: 14px; font-size: 13px; }
+.plain { padding: 16px; overflow: auto; background: var(--surface); border: 1px solid var(--separator); border-radius: var(--radius-lg); font-size: 13px; }
 
 /* ---------- Berry look: colour blocks, big berries, glass ---------- */
 :root { --berry: var(--tile-grape); --berry-ink: #5B2FD6; --on-tangerine: #1C1C1F; }
@@ -210,3 +211,10 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); } a
 @keyframes bob { from { transform: translate(-.8px, .8px); } to { transform: translate(.8px, -1.2px); } }
 @keyframes rise { from { transform: translateY(44px); } }
 @media (prefers-reduced-motion: reduce) { .card, a.card::after { transition: none; } }
+
+.custom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; } .custom .actions { justify-content: flex-start; }
+.custom > div > h2 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -.045em; font-weight: 800; margin: 0 0 14px; }
+.custom-ui { padding: 24px; border-radius: 34px; background: var(--surface); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 22px; }
+.custom-preview { padding: 24px; display: flex; flex-direction: column; gap: 14px; background: var(--bg); border-radius: var(--radius-lg); }
+.custom-preview .row { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 1000px) { .custom { grid-template-columns: minmax(0, 1fr); } }

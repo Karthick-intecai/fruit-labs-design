@@ -2,6 +2,13 @@
 
 Versions follow semantic versioning. Before 1.0, a minor version (0.x) may contain breaking changes and a patch version only fixes and additions.
 
+## 0.5.0 (2026-12-03)
+
+- `Calendar` and `DatePicker` ranges: drag across days, see the range while you choose it, and click one day twice for a one-day range.
+- Calendar ranges have rounded ends instead of square cells.
+- Every component's corners now follow the `--radius-*` variables. Defaults look the same.
+- Custom styles guide, and `get_custom_styles` in the MCP server (0.2.0).
+
 ## 0.4.0 (2026-12-03)
 
 - Source is now TypeScript; types are generated from it. The shadcn registry ships `.ts` files.

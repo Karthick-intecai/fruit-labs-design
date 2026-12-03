@@ -19,6 +19,7 @@ export const berryOf = (group: string) => BERRIES[Math.max(0, groups.findIndex((
 export const docs = [
   { href: '/docs/installation/', title: 'Installation' },
   { href: '/docs/theming/', title: 'Theming' },
+  { href: '/docs/custom-styles/', title: 'Custom styles' },
   { href: '/docs/foundations/', title: 'Foundations' },
   { href: '/docs/forms/', title: 'Forms' },
   { href: '/docs/agents/', title: 'AI coding agents' },

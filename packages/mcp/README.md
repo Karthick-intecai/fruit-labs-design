@@ -8,7 +8,7 @@ Read-only MCP server for [Fruit Design](https://design.fruitlabs.online). It fet
 
 Or use the remote server: `https://design.fruitlabs.online/mcp`.
 
-Tools: `get_guide`, `list_components`, `search_components`, `get_component`, `get_tokens`, `get_changelog`.
+Tools: `get_guide`, `list_components`, `search_components`, `get_component`, `get_tokens`, `get_custom_styles`, `get_changelog`.
 
 ## Updates
 

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Button, Icon } from '@fruit-labs/design';
 import { CopyPrompt } from '@/components/CopyPrompt';
+import { CustomDemo } from '@/components/CustomDemo';
 import { Demo } from '@/components/Demo';
 import { Examples } from '@/components/Examples';
 import { BuildStep, PasteStep } from '@/components/Home';
@@ -90,6 +91,18 @@ export default function Home() {
           <div><Demo name="Slider" /><Demo name="Progress" /><Demo name="Rating" /><Demo name="SegmentedControl" /></div>
           <div><Demo name="DonutChart" /><Demo name="Button" /></div>
         </div>
+      </section>
+
+      <section className="block custom">
+        <div>
+          <h2>Make it yours</h2>
+          <p className="lead">Change the border radius, colours, font and shadows. Set it once and the whole app follows. You can also ask your AI tool to do it.</p>
+          <div className="actions">
+            <Button href="/themes/">Open the theme builder</Button>
+            <Button variant="gray" href="/docs/custom-styles/">Custom styles guide</Button>
+          </div>
+        </div>
+        <CustomDemo />
       </section>
 
       <section className="block features">

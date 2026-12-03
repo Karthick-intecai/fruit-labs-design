@@ -96,6 +96,8 @@ for (const c of components)
 const { version } = JSON.parse(read(join(lib, 'package.json')));
 write('api/version.json', { version, changelog: read(join(lib, '../../CHANGELOG.md')) });
 write('api/tokens.json', read(join(lib, '../tokens/tokens.json')));
+const customStyles = read(join(web, 'src/content/custom-styles.md'));
+write('api/custom-styles.json', { guide: customStyles });
 write('api/guide.json', { guide: read(join(web, 'src/content/guide.md')) });
 
 // Token files for mobile apps, generated from the same tokens.json as the web CSS.
@@ -130,9 +132,9 @@ write('tokens/fruit_tokens.dart', [header, "import 'dart:ui';",
 write('tokens/tokens.json', tokens);
 
 write('llms.txt', `# Fruit Design\n\n> Calm, glassy, rounded React components and CSS, light and dark. MIT.\n\n- [Install and rules](${SITE}/llms-full.txt)\n\n## Components\n\n${components.map((c) => `- [${c.name}](${SITE}/api/components/${c.slug}.json): ${c.description}`).join('\n')}\n`);
-write('llms-full.txt', [read(join(web, 'src/content/guide.md')), ...components.map(doc)].join('\n\n---\n\n'));
+write('llms-full.txt', [read(join(web, 'src/content/guide.md')), customStyles, ...components.map(doc)].join('\n\n---\n\n'));
 
-const pages = ['', 'components', ...['installation', 'theming', 'foundations', 'forms', 'agents', 'mcp', 'mobile', 'i18n'].map((p) => `docs/${p}`), ...components.map((c) => `components/${c.slug}`), 'trademark', 'changelog', 'templates', 'themes', ...JSON.parse(read(join(web, 'src/content/templates.json'))).map((t) => `templates/${t.slug}`)];
+const pages = ['', 'components', ...['installation', 'theming', 'custom-styles', 'foundations', 'forms', 'agents', 'mcp', 'mobile', 'i18n'].map((p) => `docs/${p}`), ...components.map((c) => `components/${c.slug}`), 'trademark', 'changelog', 'templates', 'themes', ...JSON.parse(read(join(web, 'src/content/templates.json'))).map((t) => `templates/${t.slug}`)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${SITE}/${p}${p ? '/' : ''}</loc></url>`).join('')}</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`generated registry (${index.length}), api (${components.length}), llms.txt, sitemap`);

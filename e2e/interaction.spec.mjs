@@ -130,3 +130,63 @@ test('calendar opens on the month of its default value', async ({ page }) => {
   await page.getByText('English', { exact: true }).click();
   await expect(page.locator('.rtl-demo .fd-cal-title')).toHaveText('January 2026');
 });
+
+const dayBox = async (root, label) => {
+  const b = await root.getByRole('button', { name: label }).boundingBox();
+  return [b.x + b.width / 2, b.y + b.height / 2];
+};
+
+test('date range: click, hover preview, drag both ways, one day', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-01-15T10:00:00'));
+  const p = await open(page, 'date-picker');
+  const trigger = p.locator('.fd-select-trigger');
+  const day = (n) => p.getByRole('button', { name: `Jan ${String(n).padStart(2, '0')} 2026` });
+
+  await trigger.click();
+  await day(5).click();
+  await day(8).hover();
+  await expect(p.locator('.fd-cal-day--range')).toHaveCount(2);
+  await expect(p.locator('.fd-cal-day--preview')).toHaveText('8');
+  await day(8).click();
+  await expect(p.locator('.fd-cal')).toHaveCount(0);
+  await expect(trigger).toContainText(/Jan 5.*Jan 8|5 Jan.*8 Jan/);
+
+  // Drag backwards: the range shows while dragging and the dates end up in order.
+  await trigger.click();
+  await page.mouse.move(...(await dayBox(p, 'Jan 22 2026')));
+  await page.mouse.down();
+  await page.mouse.move(...(await dayBox(p, 'Jan 13 2026')), { steps: 8 });
+  await expect(p.locator('.fd-cal-day--range')).toHaveCount(8);
+  await page.mouse.up();
+  await expect(trigger).toContainText(/Jan 13.*Jan 22|13 Jan.*22 Jan/);
+
+  // The same day twice is a one-day range.
+  await trigger.click();
+  await day(9).click();
+  await day(9).click();
+  await expect(p.locator('.fd-cal')).toHaveCount(0);
+  await expect(trigger).not.toContainText('–');
+
+  // Keyboard still works after a drag.
+  await trigger.click();
+  await day(6).focus();
+  await page.keyboard.press('Enter');
+  await day(7).focus();
+  await page.keyboard.press('Enter');
+  await expect(trigger).toContainText(/Jan 6.*Jan 7|6 Jan.*7 Jan/);
+});
+
+test('date picker: one date', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-01-15T10:00:00'));
+  await page.goto('/components/date-picker/');
+  const p = page.locator('main .preview').nth(1);
+  await p.locator('.fd-select-trigger').click();
+  await p.getByRole('button', { name: 'Jan 20 2026' }).click();
+  await expect(p.locator('.fd-select-trigger')).toContainText('20');
+});
+
+test('corners follow the radius tokens', async ({ page }) => {
+  const p = await open(page, 'calendar');
+  await page.addStyleTag({ content: ':root{--radius-xs:0px;--radius-sm:0px;--radius-md:0px;--radius-lg:0px;--radius-xl:0px}' });
+  await expect(p.locator('.fd-cal')).toHaveCSS('border-radius', '0px');
+});

@@ -158,7 +158,7 @@
   "group": "Forms",
   "height": 380,
   "description": "Inline month calendar (single or range).",
-  "guidelines": "- Use inline in booking flows; otherwise use DatePicker.",
+  "guidelines": "- Use inline in booking flows; otherwise use DatePicker.\n- Single date is the default. In `mode=\"range\"`, click a start and an end, drag across days, or click one day twice for a one-day range.",
   "props": "mode?: 'single' | 'range';\nvalue?: any;\ndefaultValue?: any;\nonChange?: (value: any) => void;\nmin?: Date;\nmax?: Date;\nclassName?: string;"
  },
  {
@@ -329,7 +329,7 @@
   "group": "Forms",
   "height": 440,
   "description": "Date or date-range field that opens a calendar popover.",
-  "guidelines": "- `mode=\"range\"` picks start then end. Weeks start Monday; output uses the user's locale.",
+  "guidelines": "- `mode=\"range\"` picks start then end. Weeks start Monday; output uses the user's locale.\n- Single date is the default. In `mode=\"range\"`, click a start and an end, drag across days, or click one day twice for a one-day range.",
   "props": "mode?: 'single' | 'range';\nvalue?: Date | { start: Date; end: Date | null } | null;\ndefaultValue?: Date | { start: Date; end: Date | null } | null;\nonChange?: (value: any) => void;\nlabel?: string;\nplaceholder?: string;\nmin?: Date;\nmax?: Date;\nclassName?: string;"
  },
  {

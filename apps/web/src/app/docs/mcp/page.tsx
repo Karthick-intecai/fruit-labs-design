@@ -31,6 +31,7 @@ export default function Mcp() {
             <tr><td><code>search_components</code></td><td>Find a component by what it does</td></tr>
             <tr><td><code>get_component</code></td><td>Guidelines, props, example and install command</td></tr>
             <tr><td><code>get_tokens</code></td><td>Colour, type, spacing and radius tokens</td></tr>
+            <tr><td><code>get_custom_styles</code></td><td>How to change border radius, colours, fonts and shadows</td></tr>
             <tr><td><code>get_changelog</code></td><td>Latest version and what changed</td></tr>
             <tr><td><code>get_guide</code></td><td>Install steps and usage rules</td></tr>
           </tbody>

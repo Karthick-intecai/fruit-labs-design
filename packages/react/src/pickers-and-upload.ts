@@ -28,24 +28,66 @@ function Calendar(props: CalendarProps) {
   var range = props.mode === 'range';
   var first = (month.getDay() + 6) % 7, days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate(), today = new Date();
   var cells = []; for (var i = 0; i < first; i++) cells.push(null); for (var d = 1; d <= days; d++) cells.push(new Date(month.getFullYear(), month.getMonth(), d));
+  // Range mode: click start then end, click one day twice for a single day, or drag across days.
+  var hS = useState(null), hover = hS[0], setHover = hS[1];
+  var gS = useState(null), dragFrom = gS[0], setDragFrom = gS[1];
+  var drag = useRef(null), skipClick = useRef(false), stop = useRef(null);
+  var commit = useRef(st[1]); commit.current = st[1];
+  React.useEffect(function () { return function () { if (stop.current) stop.current(); }; }, []);
+  function order(a, b) { return a <= b ? { start: a, end: b } : { start: b, end: a }; }
   function pick(day) {
     if (!range) return st[1](day);
     var v = st[0] || {};
-    if (!v.start || v.end) st[1]({ start: day, end: null }); else st[1](day < v.start ? { start: day, end: v.start } : { start: v.start, end: day });
+    setHover(null);
+    if (!v.start || v.end) st[1]({ start: day, end: null }); else st[1](order(v.start, day));
   }
+  function dayAt(e) {
+    var el: any = document.elementFromPoint(e.clientX, e.clientY);
+    var b = el && el.closest && el.closest('button[data-day]');
+    return b && !b.disabled && e.currentTarget.contains(b) ? new Date(Number(b.getAttribute('data-day'))) : null;
+  }
+  function onDown(e) {
+    skipClick.current = false;
+    var from = e.button === 0 ? dayAt(e) : null;
+    if (!from) return;
+    drag.current = { id: e.pointerId, from: from, to: from, moved: false };
+    function finish(ev) {
+      var g = drag.current;
+      if (!g || ev.pointerId !== g.id) return;
+      stop.current();
+      setDragFrom(null); setHover(null);
+      if (ev.type === 'pointerup' && g.moved) { skipClick.current = true; commit.current(order(g.from, g.to)); }
+    }
+    if (stop.current) stop.current();
+    window.addEventListener('pointerup', finish); window.addEventListener('pointercancel', finish);
+    stop.current = function () { window.removeEventListener('pointerup', finish); window.removeEventListener('pointercancel', finish); drag.current = null; stop.current = null; };
+    drag.current = { id: e.pointerId, from: from, to: from, moved: false };
+  }
+  function onMove(e) {
+    var g = drag.current, day = dayAt(e);
+    if (!day) return;
+    if (g && g.id === e.pointerId) {
+      if (sameDay(day, g.to)) return;
+      g.to = day; g.moved = true; setDragFrom(g.from); setHover(day);
+    } else if (!sameDay(day, hover)) setHover(day);
+  }
+  var val = st[0] || {}, waiting = range && val.start && !val.end;
+  var span = !range ? null : dragFrom && hover ? order(dragFrom, hover) : waiting && hover ? order(val.start, hover) : val.start ? { start: val.start, end: val.end || val.start } : null;
   return h('div', { className: cx('fd-cal', props.className) },
     h('div', { className: 'fd-cal-head' }, h('span', { className: 'fd-cal-title', 'aria-live': 'polite' }, title(month)),
       h('div', { style: { display: 'flex', gap: 4 } },
         h(IconButton, { icon: 'chevronLeft', label: tr('Previous month'), size: 'sm', onClick: function () { setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1)); } }),
         h(IconButton, { icon: 'chevronRight', label: tr('Next month'), size: 'sm', onClick: function () { setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1)); } }))),
-    h('div', { className: 'fd-cal-grid', role: 'group', 'aria-label': title(month) },
+    h('div', { className: cx('fd-cal-grid', range && 'fd-cal-grid--range'), role: 'group', 'aria-label': title(month), onPointerDown: range ? onDown : undefined, onPointerMove: range ? onMove : undefined, onPointerLeave: range ? function () { if (!drag.current) setHover(null); } : undefined },
       weekdays.map(function (x) { return h('span', { key: x, className: 'fd-cal-dow' }, x); }),
       cells.map(function (day, i) {
         if (!day) return h('span', { key: 'b' + i });
-        var v = st[0], selected = range ? (v && (sameDay(day, v.start) || sameDay(day, v.end))) : sameDay(day, v);
-        var inR = range && v && v.start && v.end && day > v.start && day < v.end;
+        var lo = span && sameDay(day, span.start), hi = span && sameDay(day, span.end);
+        var preview = waiting && !dragFrom && hover && sameDay(day, hover) && !sameDay(day, val.start);
+        var selected = range ? !!(lo || hi) && !preview : sameDay(day, st[0]);
+        var inR = span && day > span.start && day < span.end && !lo && !hi;
         var dis = (props.min && day < props.min) || (props.max && day > props.max);
-        return h('button', { key: i, type: 'button', disabled: dis, 'aria-pressed': selected ? 'true' : 'false', 'aria-label': locale ? day.toLocaleDateString(locale, { dateStyle: 'full' }) : day.toDateString(), className: cx('fd-cal-day', sameDay(day, today) && !selected && 'fd-cal-day--today', inR && 'fd-cal-day--range'), onClick: function () { pick(day); } }, day.getDate());
+        return h('button', { key: i, type: 'button', disabled: dis, 'aria-pressed': selected ? 'true' : 'false', 'aria-label': locale ? day.toLocaleDateString(locale, { dateStyle: 'full' }) : day.toDateString(), className: cx('fd-cal-day', sameDay(day, today) && !selected && 'fd-cal-day--today', inR && 'fd-cal-day--range', lo && !hi && 'fd-cal-day--lo', hi && !lo && 'fd-cal-day--hi', preview && 'fd-cal-day--preview', (i % 7 === 0 || day.getDate() === 1) && 'fd-cal-day--row-start', (i % 7 === 6 || day.getDate() === days) && 'fd-cal-day--row-end'), 'data-day': day.getTime(), onFocus: waiting ? function () { setHover(day); } : undefined, onClick: function (e) { if (skipClick.current && e.detail) { skipClick.current = false; return; } pick(day); } }, day.getDate());
       })));
 }
 function fmtDate(d, locale?: string) { return d ? d.toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
@@ -54,7 +96,7 @@ function DatePicker(props: DatePickerProps) {
   var ref = useRef(null), oS = useState(false), open = oS[0], setOpen = oS[1];
   var st = useControlled(props.value, props.defaultValue || null, props.onChange);
   useOutside(ref, open, function () { setOpen(false); });
-  var v = st[0], text = props.mode === 'range' ? (v && v.start ? fmtDate(v.start, locale) + (v.end ? ' – ' + fmtDate(v.end, locale) : '') : '') : fmtDate(v, locale);
+  var v = st[0], text = props.mode === 'range' ? (v && v.start ? fmtDate(v.start, locale) + (v.end && !sameDay(v.start, v.end) ? ' – ' + fmtDate(v.end, locale) : '') : '') : fmtDate(v, locale);
   return h('div', { className: cx('fd-field', props.className), style: props.style, ref: ref },
     props.label && h('span', { className: 'fd-field-label' }, props.label),
     h('div', { className: 'fd-anchor', style: { display: 'flex' } },

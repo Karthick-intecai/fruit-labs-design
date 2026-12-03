@@ -14,11 +14,12 @@ test('official client can use every tool', async () => {
     env: { FRUIT_DESIGN_URL: at('../../../apps/web/public/api') },
   }));
   const run = async (name, args = {}) => (await client.callTool({ name, arguments: args }));
-  assert.equal((await client.listTools()).tools.length, 6);
+  assert.equal((await client.listTools()).tools.length, 7);
   assert.match((await run('search_components', { query: 'date' })).content[0].text, /DatePicker/);
   assert.match((await run('get_component', { name: 'date-picker' })).content[0].text, /npx shadcn/);
   assert.match((await run('list_components', { group: 'forms' })).content[0].text, /TextField/);
   assert.match((await run('get_guide')).content[0].text, /Rules for coding agents/);
+  assert.match((await run('get_custom_styles')).content[0].text, /--radius-lg/);
   assert.match((await run('get_tokens')).content[0].text, /accent/);
   assert.equal((await run('get_component', { name: '../../package' })).isError, true);
   assert.match((await run('get_changelog')).content[0].text, /Latest version: \d+\.\d+\.\d+/);
