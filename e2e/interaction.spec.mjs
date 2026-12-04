@@ -190,3 +190,21 @@ test('corners follow the radius tokens', async ({ page }) => {
   await page.addStyleTag({ content: ':root{--radius-xs:0px;--radius-sm:0px;--radius-md:0px;--radius-lg:0px;--radius-xl:0px}' });
   await expect(p.locator('.fd-cal')).toHaveCSS('border-radius', '0px');
 });
+
+test('narrow screens: strength text sits under full-width bars, nothing sticks out', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/components/password-field/');
+  const meter = page.locator('main .preview .fd-strength').first();
+  const bars = await meter.locator('.fd-strength-bars').boundingBox();
+  const text = await meter.locator(':scope > span').boundingBox();
+  expect(text.y).toBeGreaterThanOrEqual(bars.y + bars.height);
+  expect(Math.abs(bars.width - (await meter.boundingBox()).width)).toBeLessThan(1);
+  for (const slug of ['text-field', 'approval-card']) {
+    await page.goto(`/components/${slug}/`);
+    const out = await page.locator('main .preview').first().evaluate((el) => {
+      const edge = el.getBoundingClientRect().right;
+      return [...el.querySelectorAll('.fd-field-help, .fd-input, .fd-btn')].filter((x) => x.getBoundingClientRect().right > edge + 1).map((x) => x.className);
+    });
+    expect(out).toEqual([]);
+  }
+});

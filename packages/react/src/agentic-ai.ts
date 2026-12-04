@@ -98,7 +98,7 @@ function ApprovalCard(props: ApprovalCardProps) {
   var risk = props.risk || 'medium';
   return h('div', { className: cx('fd-approval', 'fd-approval--' + risk, props.className), role: 'group', 'aria-label': tr('Approval needed') },
     h('div', { className: 'fd-approval-head' }, h('span', { className: 'fd-approval-icon' }, h(Icon, { name: risk === 'high' ? 'warning' : 'lock', size: 18, strokeWidth: 2.2 })),
-      h('div', { style: { flex: 1 } }, h('div', { className: 'fd-approval-title' }, props.title || tr('Allow this action?')), props.description && h('div', { className: 'fd-approval-desc' }, props.description)),
+      h('div', { style: { flex: '1 1 180px', minWidth: 0 } }, h('div', { className: 'fd-approval-title' }, props.title || tr('Allow this action?')), props.description && h('div', { className: 'fd-approval-desc' }, props.description)),
       h(Badge, { tone: risk === 'high' ? 'danger' : risk === 'low' ? 'neutral' : 'warning' }, risk + ' risk')),
     props.detail && h('pre', { className: 'fd-approval-detail' }, props.detail),
     h('div', { className: 'fd-approval-actions' },

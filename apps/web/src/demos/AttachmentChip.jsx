@@ -7,6 +7,7 @@ export default function Demo() {
     <div
       style={{
         display: 'flex',
+        flexWrap: 'wrap',
         gap: 8,
       }}
     >

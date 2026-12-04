@@ -31,6 +31,11 @@ npx shadcn@latest add https://design.fruitlabs.online/r/all.json
 - Glass (GlassPanel) only for things floating above content.
 - Icons come from <Icon name="…">. No emoji as icons.
 - Every screen must work in light and dark.
+- Every screen must fit a 320px width: nothing overlapping, clipped or sticking out.
+- Never put a sentence beside a fixed-size item (meter, bars, icon group, button) in one flex row; stack it underneath. Use a field's `hint` and `error` props for helper text.
+- Side-by-side fields use FormRow, or `repeat(auto-fit, minmax(min(100%, 220px), 1fr))`; never a fixed column count that stays on phones.
+- Rows of buttons or controls need `flex-wrap: wrap`; text beside them needs `min-width: 0`.
+- Password strength: use `PasswordField showStrength`; never build your own meter.
 
 ## Custom styles
 

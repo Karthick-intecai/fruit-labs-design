@@ -2,6 +2,12 @@
 
 Versions follow semantic versioning. Before 1.0, a minor version (0.x) may contain breaking changes and a patch version only fixes and additions.
 
+## 0.5.2 (2026-12-04)
+
+- Fixed: the password strength meter's text no longer squeezes beside the bars; the bars span the field and the text sits below.
+- Fixed on narrow screens: long field errors no longer spill into the next column; approval cards, dialog, modal, drawer and form buttons, table footers and command palette hints wrap cleanly; file sizes stay on one line.
+- New layout rules for coding agents (320px width, helper text, side-by-side fields) in the guide.
+
 ## 0.5.1 (2026-12-03)
 
 - `init` tells agents to keep the library on the latest version, check the app and report what changed.

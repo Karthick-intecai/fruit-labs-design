@@ -21,5 +21,5 @@ export { Toggle, ToggleGroup, ButtonGroup } from './toggles-and-groups';
 export { ContextMenu, HoverCard, Menubar } from './more-overlays';
 export { BarChart, LineChart, DonutChart, Sparkline } from './charts';
 export { LocaleProvider, useLocale } from './locale';
-export const version = '0.5.1';
+export const version = '0.5.2';
 export type * from './types';
