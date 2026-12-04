@@ -16,6 +16,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
   const home = path === '/';
+  // Full width, without the docs sidebar and table of contents.
+  const wide = home || path === '/theme-builder/';
   useHotkey('k', () => setSearch(true));
   useEffect(() => { setMenu(false); setSearch(false); }, [path]);
 
@@ -44,7 +46,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className={home ? 'home' : undefined}>
+    <div className={path === '/theme-builder/' ? 'home studio' : wide ? 'home' : undefined}>
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
         <span className="menu-btn">
@@ -54,13 +56,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <Link className="top-link" href="/docs/installation/" aria-current={path.startsWith('/docs/') ? 'true' : undefined}>Docs</Link>
         <Link className="top-link" href="/components/" aria-current={path.startsWith('/components/') ? 'true' : undefined}>Components</Link>
         <Link className="top-link" href="/templates/" aria-current={path.startsWith('/templates/') ? 'true' : undefined}>Templates</Link>
-        <Link className="top-link" href="/themes/" aria-current={path.startsWith('/themes/') ? 'true' : undefined}>Themes</Link>
+        <Link className="top-link" href="/theme-builder/" aria-current={path === '/theme-builder/' ? 'true' : undefined}>Theme builder</Link>
         <a className="top-link" href={REPO}>GitHub</a>
         <IconButton icon="search" label="Search (⌘K)" onClick={() => setSearch(true)} />
         <IconButton icon="moon" label="Switch light or dark" onClick={toggleTheme} />
       </header>
-      <div className={home ? undefined : 'layout'}>
-        <nav className={`side${menu ? ' open' : ''}`} aria-label="Documentation" hidden={home && !menu}>
+      <div className={wide ? undefined : 'layout'}>
+        <nav className={`side${menu ? ' open' : ''}`} aria-label="Documentation" hidden={wide && !menu}>
           <p className="side-title">Guides</p>
           {docs.map((d) => link(d.href, d.title))}
           <p className="side-title">Components</p>
@@ -76,7 +78,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
         <main id="main">{children}</main>
-        {!home && <Toc />}
+        {!wide && <Toc />}
       </div>
       <footer className="foot">
         <div>

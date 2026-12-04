@@ -42,7 +42,8 @@ export default function Home() {
           </p>
           <div className="actions">
             <CopyPrompt />
-            <Button size="lg" variant="gray" href="#steps">How it works</Button>
+            <Button size="lg" variant="gray" href="/theme-builder/">Try the theme builder</Button>
+            <Button size="lg" variant="plain" href="#steps">How it works</Button>
           </div>
           <details className="full-prompt">
             <summary>Read the full prompt</summary>
@@ -95,10 +96,10 @@ export default function Home() {
 
       <section className="block custom">
         <div>
-          <h2>Make it yours</h2>
-          <p className="lead">Change the border radius, colours, font and shadows. Set it once and the whole app follows. You can also ask your AI tool to do it.</p>
+          <h2>Design it your way</h2>
+          <p className="lead">Our theme builder lets you try the look and feel you need before you build: 40 themes, 64 layouts, 16 sample pages, on phone, tablet or 4K. Then copy the prompt or the tokens.</p>
           <div className="actions">
-            <Button href="/themes/">Open the theme builder</Button>
+            <Button href="/theme-builder/">Open the theme builder</Button>
             <Button variant="gray" href="/docs/custom-styles/">Custom styles guide</Button>
           </div>
         </div>

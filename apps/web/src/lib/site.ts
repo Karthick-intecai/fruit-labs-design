@@ -26,7 +26,7 @@ export const docs = [
   { href: '/docs/mcp/', title: 'MCP server' },
   { href: '/docs/i18n/', title: 'Languages and RTL' },
   { href: '/templates/', title: 'Templates' },
-  { href: '/themes/', title: 'Theme builder' },
+  { href: '/theme-builder/', title: 'Theme builder' },
   { href: '/changelog/', title: 'Changelog' },
   { href: '/docs/mobile/', title: 'Flutter, Expo & React Native' },
 ];
