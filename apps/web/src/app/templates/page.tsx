@@ -4,7 +4,7 @@ import { PageHead } from '@/components/PageHead';
 import { Thumb } from '@/components/Thumb';
 import templates from '@/content/templates.json';
 
-export const metadata: Metadata = { title: 'Templates', description: "Free React page templates: dashboard, AI chat, sign in, settings, pricing and onboarding." };
+export const metadata: Metadata = { title: 'Free React templates: dashboard, AI chat, pricing', description: 'Free React page templates for dashboards, AI chat, sign-in, settings, pricing and onboarding.' };
 
 export default function Templates() {
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PageHead } from '@/components/PageHead';
 import { Code } from '@/components/Code';
 
-export const metadata: Metadata = { title: 'Theming', description: "Theme Fruit Design with CSS variables: light and dark mode, accent colour, radius and fonts." };
+export const metadata: Metadata = { title: 'React theming with CSS variables and dark mode', description: 'Theme Fruit Design with CSS variables: light and dark mode, accent colour, radius and fonts.' };
 
 export default function Theming() {
   return (

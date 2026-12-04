@@ -3,7 +3,7 @@ import { ComponentList } from '@/components/ComponentList';
 import { PageHead } from '@/components/PageHead';
 import { components } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Components', description: "Browse every Fruit Design React component: forms, charts, overlays, navigation, chat and AI agent UI." };
+export const metadata: Metadata = { title: 'React components: forms, charts, chat and agent UI', description: 'Browse accessible React components for forms, charts, overlays, navigation, AI chat and agent interfaces.' };
 
 export default function Components() {
   return (

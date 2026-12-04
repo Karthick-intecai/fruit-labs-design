@@ -6,7 +6,7 @@ import { PROMPT } from '@/lib/prompt';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const metadata: Metadata = { title: 'AI coding agents', description: "Use Fruit Design with AI coding agents such as Claude Code, Cursor, Codex and Copilot with one copy-paste prompt." };
+export const metadata: Metadata = { title: 'Build React UI with Claude Code, Cursor and Codex', description: 'Use Fruit Design with AI coding agents such as Claude Code, Cursor, Codex and Copilot with one copy-paste prompt.' };
 
 export default function Agents() {
   const guide = readFileSync(join(process.cwd(), 'src/content/guide.md'), 'utf8');
