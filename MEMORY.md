@@ -2,12 +2,13 @@
 _Last updated: 2026-12-03 by Codex_
 
 ## Current goal
-Fruit Design 0.5.1 and MCP 0.2.1 are released and verified across GitHub, npm, and Cloudflare.
+Publish @fruit-labs/design 0.5.2 (narrow-screen layout fixes). Code pushed and site live; npm publish is the user's step.
 
 ## In progress
 - No work in progress.
 
 ## Next steps
+0. User runs `pnpm --filter @fruit-labs/design publish`; then verify npm latest is 0.5.2, tag v0.5.2 and create the GitHub release. The live site already reports 0.5.2.
 1. Test touch date dragging on a real phone and verify Safari.
 2. Check visits appear in Cloudflare Web Analytics (configuration is in apps/web/src/app/layout.tsx).
 3. Try the homepage AI prompt in an empty project with a real agent.
@@ -33,6 +34,7 @@ Fruit Design 0.5.1 and MCP 0.2.1 are released and verified across GitHub, npm, a
 - [x] 4 page templates  - [x] 5 theme builder  - [x] 6 `init` CLI  - [x] 7 RTL + i18n
 
 ## Log
+- 2026-12-04: 0.5.2 (commit c22ef3d, Worker 24b92bbf-e711-4b1c-ac92-6e07faf301e9): strength meter stacked, narrow-screen overlap fixes, 320px layout rules in guide.md; 268 e2e + 222 visual pass.
 - 2026-12-04: Deployed (commit dadab9f, Worker 50e61a2f-5500-4d56-9671-a2d7c604bdfe), live verified. Theme builder Export opens a dialog; Download as PDF via browser print (PrintBook in StudioBuilder.tsx). Not yet checked in the real print window or Safari.
 - 2026-12-04: Deployed (commit ba96d58, Worker 7645c8d6-84a7-4631-8297-59ca02dbb6ee), live pages verified. Theme builder studio at `/theme-builder/` (web only, no package release): themes, layouts, device sizes up to 4K, 16 preview pages, prompt/token export; nav and homepage link to it, `/themes/` kept. Files: apps/web/src/{app/theme-builder,components/StudioBuilder.tsx,components/BuilderScreens.tsx,lib/builder.ts}.
 - 2026-12-04: Rewrote titles/descriptions for search (home, components, templates, MCP, agents, theming). Deployed to design.fruitlabs.online (Worker c49308d5-65fc-47bc-afdf-5255f48b586c); live titles verified.
