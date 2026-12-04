@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Badge, Button, ColorPicker, Icon, LineChart, ListRow, List, Modal, Progress, SearchField, SegmentedControl, Select,
   Pagination, Slider, StatTile, Switch, TextField, toast,
@@ -9,7 +10,7 @@ import { Code } from './Code';
 import { templates } from '@/templates';
 import {
   aiPrompt, clean, colourVars, componentRules, DEFAULT, FONTS, fontUrl, FULL, LAYOUTS, ROLES, shapeVars, SWATCHES,
-  themeCss, THEMES, tokensJson, type Look, type Role,
+  themeCss, THEMES, tokensJson, layoutText, type Look, type Role,
 } from '@/lib/builder';
 
 const KEY = 'fd-builder';
@@ -109,6 +110,9 @@ export function StudioBuilder() {
   const [appBar, setAppBar] = useState('auto');
   const bar = appBar === 'show' || (appBar === 'auto' && !isPublic(screen));
   const [file, setFile] = useState('prompt');
+  const [exporting, setExporting] = useState(false);
+  const [pdfModes, setPdfModes] = useState('both');
+  const [printing, setPrinting] = useState(false);
   const [models, setModels] = useState<Record<string, string>>({});
   const all = device === 'all';
   const sizes = MODELS[device] ?? [];
@@ -164,7 +168,7 @@ export function StudioBuilder() {
             <Button icon="copy" onClick={() => copy(files.prompt.text, 'Prompt')}>Copy prompt</Button>
             <Button variant="gray" icon="copy" onClick={() => copy(files.css.text, 'CSS tokens')}>Copy CSS</Button>
             <Button variant="gray" icon="link" onClick={share}>Share link</Button>
-            <Button variant="gray" icon="download" onClick={() => document.getElementById('export')?.scrollIntoView()}>Export</Button>
+            <Button variant="gray" icon="download" onClick={() => setExporting(true)}>Export</Button>
             <Button variant="plain" onClick={() => { setLook(DEFAULT); history.replaceState(null, '', location.pathname); }}>Reset all</Button>
           </div>
           <div className="tb-tabs" role="group" aria-label="Settings group">
@@ -241,15 +245,24 @@ export function StudioBuilder() {
         </section>
       </div>
 
-      <section id="export" className="tb-export">
-        <h2>Export your design</h2>
-        <p>The prompt sets up Fruit Design and applies this exact look and layout. Everything stays in your browser.</p>
-        <div className="tb-stage-bar">
-          <SegmentedControl label="File" options={[{ value: 'prompt', label: 'AI prompt' }, { value: 'css', label: 'theme.css' }, { value: 'json', label: 'tokens.json' }]} value={file} onChange={setFile} />
-          <Button variant="gray" icon="download" onClick={() => download(files[file].name, files[file].text)}>Download {files[file].name}</Button>
+      <Modal open={exporting} size="lg" title="Export your design" onClose={() => setExporting(false)}>
+        <div className="tb-export">
+          <h3>Download as PDF</h3>
+          <p>Your colours and style first, then all {SCREENS.length} preview pages on desktop, tablet and mobile. In the print window, choose “Save as PDF”.</p>
+          <div className="tb-row">
+            <SegmentedControl label="PDF colour modes" options={[{ value: 'both', label: 'Light and dark' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} value={pdfModes} onChange={setPdfModes} />
+            <Button icon="download" disabled={printing} onClick={() => { setExporting(false); setPrinting(true); }}>Download as PDF</Button>
+          </div>
+          <h3>Code and prompt</h3>
+          <p>The prompt sets up Fruit Design and applies this exact look and layout. Everything stays in your browser.</p>
+          <div className="tb-row">
+            <SegmentedControl label="File" options={[{ value: 'prompt', label: 'AI prompt' }, { value: 'css', label: 'theme.css' }, { value: 'json', label: 'tokens.json' }]} value={file} onChange={setFile} />
+            <Button variant="gray" icon="download" onClick={() => download(files[file].name, files[file].text)}>Download {files[file].name}</Button>
+          </div>
+          <Code>{files[file].text}</Code>
         </div>
-        <Code>{files[file].text}</Code>
-      </section>
+      </Modal>
+      {printing && <PrintBook look={look} modes={pdfModes === 'both' ? ['light', 'dark'] : [pdfModes as Mode]} appBar={appBar} onDone={() => setPrinting(false)} />}
     </>
   );
 }
@@ -380,6 +393,74 @@ function ColoursPanel({ look, set, mode, setMode }: Props & { mode: Mode; setMod
 const NAV = [
   { icon: 'home', label: 'Home' }, { icon: 'chart', label: 'Reports' }, { icon: 'person', label: 'People' }, { icon: 'settings', label: 'Settings' },
 ];
+
+const PRINT_DEVICES = [
+  { kind: 'desktop', name: 'Desktop', model: MODELS.desktop[0], box: [620, 408] },
+  { kind: 'tablet', name: 'Tablet', model: MODELS.tablet[0], box: [270, 408] },
+  { kind: 'phone', name: 'Mobile', model: MODELS.phone[0], box: [168, 408] },
+];
+
+/** The PDF: laid out off screen, then handed to the browser's print window ("Save as PDF"). */
+function PrintBook({ look, modes, appBar, onDone }: { look: Look; modes: Mode[]; appBar: string; onDone: () => void }) {
+  const done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => {
+    let live = true;
+    const title = document.title;
+    const finish = () => done.current();
+    window.addEventListener('afterprint', finish);
+    toast({ title: 'Preparing your PDF…' });
+    // Give previews time to measure, draw charts and load the font.
+    const timer = setTimeout(async () => {
+      await document.fonts.ready;
+      if (!live) return;
+      document.title = 'fruit-design-theme';
+      window.print();
+    }, 1500);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+      window.removeEventListener('afterprint', finish);
+      document.title = title;
+    };
+  }, []);
+  const colours = (mode: Mode) => [['Accent', look.accent], ...(Object.keys(ROLES) as Role[]).map((r) => [ROLES[r], look[mode][r]])];
+  return createPortal(
+    <div className="tb-book" inert aria-hidden="true">
+      <section className="tb-sheet">
+        <h1>Your theme</h1>
+        {(['light', 'dark'] as const).map((mode) => (
+          <div key={mode}>
+            <h2>{mode === 'light' ? 'Light' : 'Dark'} mode colours</h2>
+            <div className="tb-swatches">
+              {colours(mode).map(([label, value]) => (
+                <div key={label}><i style={{ background: value }} /><b>{label}</b><code>{value.toUpperCase()}</code></div>
+              ))}
+            </div>
+          </div>
+        ))}
+        <h2>Layout and style</h2>
+        <ul>{layoutText(look).split('\n').map((line) => <li key={line}>{line.slice(2)}</li>)}</ul>
+      </section>
+      {modes.flatMap((mode) => SCREENS.map((s) => (
+        <section key={`${mode}-${s.value}`} className="tb-sheet">
+          <h2>{s.label} · {mode === 'light' ? 'Light' : 'Dark'} mode</h2>
+          <div className="tb-shots">
+            {PRINT_DEVICES.map((d) => (
+              <figure key={d.kind} style={{ width: d.box[0] }}>
+                <figcaption>{d.name} · {d.model.value}</figcaption>
+                <div style={{ height: d.box[1] }}>
+                  <Canvas look={look} mode={mode} screen={s.value} bar={appBar === 'show' || (appBar === 'auto' && !isPublic(s.value))} device={d.kind} width={d.model.w} height={d.model.h} ready />
+                </div>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )))}
+    </div>,
+    document.body,
+  );
+}
 
 /** A small app shell wearing the design: the same variables and rules that get exported. */
 function Canvas({ look, mode, screen, bar, device, width, height, ready }: { look: Look; mode: Mode; screen: string; bar: boolean; device: string; width: number; height: number; ready: boolean }) {

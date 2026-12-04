@@ -5,7 +5,7 @@ _Last updated: 2026-12-03 by Codex_
 Fruit Design 0.5.1 and MCP 0.2.1 are released and verified across GitHub, npm, and Cloudflare.
 
 ## In progress
-- No work in progress.
+- [ ] Theme builder: Export now opens a dialog (no scroll) with Download as PDF (browser print; PrintBook in StudioBuilder.tsx). Local only, awaiting user review; not committed or deployed.
 
 ## Next steps
 1. Test touch date dragging on a real phone and verify Safari.
